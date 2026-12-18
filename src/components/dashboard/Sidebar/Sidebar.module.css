@@ -1,0 +1,382 @@
+.sidebar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: var(--space-20);
+  width: var(--layout-sidebar-width);
+  height: 100vh;
+  padding: var(--padding-sidebar);
+  overflow-y: auto;
+  background: var(--color-dashboard-sidebar-bg);
+  font-family: var(--font-family-ui);
+}
+
+/* ---------- Brand ---------- */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.logo {
+  width: var(--size-sidebar-logo);
+  height: var(--size-sidebar-logo);
+  border-radius: var(--radius-sidebar-logo);
+  background: var(--color-ink-950);
+}
+
+.brandName {
+  font-weight: var(--type-label-weight);
+  font-size: var(--type-label-size);
+  line-height: var(--type-label-line);
+  color: var(--color-text-primary);
+}
+
+/* ---------- Section labels (Typography/Caption, uppercase) ---------- */
+.websiteLabel,
+.sectionLabel {
+  padding: var(--space-4) var(--space-0) var(--space-6);
+  font-weight: var(--type-caption-weight);
+  font-size: var(--type-caption-size);
+  line-height: var(--type-caption-line);
+  text-transform: uppercase;
+  color: var(--color-text-placeholder);
+}
+
+.sectionLabel {
+  padding: var(--padding-sidebar-section-label);
+}
+
+/* ---------- Website Link Pill ---------- */
+.website {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.websitePill {
+  display: flex;
+  align-items: center;
+  gap: var(--space-10);
+  height: var(--size-sidebar-pill);
+  padding: var(--space-0) var(--space-12);
+  border: var(--border-width-default) solid var(--color-sidebar-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-sidebar-panel-bg);
+}
+
+.websiteUrl {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-family-manrope);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--type-manrope-sm-size);
+  line-height: var(--type-manrope-sm-line);
+  color: var(--color-text-primary);
+}
+
+.caret {
+  flex: none;
+  width: var(--size-icon-sm);
+  height: var(--size-icon-sm);
+  color: var(--color-icon-secondary);
+}
+
+/* ---------- Navigation ---------- */
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-20);
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-10);
+  min-height: var(--size-sidebar-item);
+  padding: var(--padding-sidebar-item);
+  border-radius: var(--radius-md);
+  font-weight: var(--type-body-weight);
+  font-size: var(--type-body-size);
+  line-height: var(--type-body-line);
+  color: var(--color-text-primary);
+}
+
+a.item:hover {
+  background: var(--color-sidebar-active-bg);
+}
+
+a.item:focus-visible,
+.websitePill:focus-visible {
+  outline: var(--border-width-default) solid var(--color-border-focus);
+  outline-offset: var(--border-width-default);
+}
+
+/* Active item — white card with a 1px border (42px item + border = 44px) */
+.itemActive {
+  border: var(--border-width-default) solid var(--color-sidebar-border);
+  background: var(--color-sidebar-active-bg);
+}
+
+.itemLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-10);
+}
+
+.itemIcon {
+  flex: none;
+  width: var(--size-icon-sm);
+  height: var(--size-icon-sm);
+  color: var(--color-icon-secondary);
+}
+
+.badge {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-sidebar-badge);
+  height: var(--size-sidebar-badge);
+  border-radius: var(--radius-full);
+  background: var(--color-dashboard-badge-bg);
+  font-size: var(--type-caption-size);
+  line-height: var(--type-caption-line);
+  color: var(--color-dashboard-badge-text);
+}
+
+/* ---------- Account Block (pinned to the bottom) ---------- */
+.account {
+  display: flex;
+  align-items: center;
+  gap: var(--space-10);
+  margin-top: auto;
+  padding: var(--padding-sidebar-item);
+  border: var(--border-width-default) solid var(--color-sidebar-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-sidebar-panel-bg);
+  font-family: var(--font-family-manrope);
+}
+
+.accountText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  gap: var(--space-4);
+}
+
+.accountName,
+.accountEmail {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.accountName {
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--type-manrope-md-size);
+  line-height: var(--type-manrope-md-line);
+  color: var(--color-text-primary);
+}
+
+.accountEmail {
+  font-size: var(--type-manrope-xs-size);
+  line-height: var(--type-manrope-xs-line);
+  color: var(--color-text-placeholder);
+}
+
+/* ---------- Account menu (Log out) ---------- */
+.accountWrap {
+  position: relative;
+  margin-top: auto;
+}
+
+.accountButton {
+  width: 100%;
+  margin-top: 0;
+  text-align: left;
+  cursor: pointer;
+}
+
+.accountButton:hover {
+  border-color: var(--color-icon-secondary);
+}
+
+.accountButton:focus-visible {
+  outline: 2px solid var(--color-text-primary);
+  outline-offset: 2px;
+}
+
+.accountMenu {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + var(--space-6));
+  left: 0;
+  z-index: var(--z-popover);
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-6);
+  border: var(--border-width-default) solid var(--color-sidebar-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-sidebar-panel-bg);
+  box-shadow: var(--shadow-md);
+}
+
+.accountMenuItem {
+  display: flex;
+  align-items: center;
+  gap: var(--space-10);
+  padding: var(--padding-sidebar-item);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+  line-height: var(--type-dashboard-subtitle-line);
+  color: var(--color-text-error);
+  cursor: pointer;
+}
+
+.accountMenuItem:hover,
+.accountMenuItem:focus-visible {
+  background: var(--color-red-50);
+  outline: none;
+}
+
+.accountMenuItem:disabled {
+  cursor: progress;
+  opacity: 0.6;
+}
+
+.accountCarets {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+/* Placeholder while the signed-in account loads */
+.loading {
+  min-height: var(--size-sidebar-pill);
+}
+
+/* ---------- Responsive drawer (no mobile frame in Figma) ---------- */
+.sidebarHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.topbar,
+.backdrop,
+.closeButton {
+  display: none;
+}
+
+.menuButton,
+.closeButton {
+  align-items: center;
+  justify-content: center;
+  width: var(--size-sidebar-item);
+  height: var(--size-sidebar-item);
+  border-radius: var(--radius-md);
+  color: var(--color-icon-primary);
+}
+
+.menuButton svg,
+.closeButton svg {
+  width: var(--size-icon-md);
+  height: var(--size-icon-md);
+}
+
+.menuButton:hover,
+.closeButton:hover {
+  background: var(--color-sidebar-active-bg);
+}
+
+.menuButton:focus-visible,
+.closeButton:focus-visible {
+  outline: var(--border-width-default) solid var(--color-border-focus);
+  outline-offset: var(--border-width-default);
+}
+
+@media (max-width: 1024px) {
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-sidebar-topbar);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--size-sidebar-topbar);
+    padding: var(--space-0) var(--space-16);
+    border-bottom: var(--border-width-default) solid var(--color-sidebar-border);
+    background: var(--color-dashboard-sidebar-bg);
+    font-family: var(--font-family-ui);
+  }
+
+  .menuButton,
+  .closeButton {
+    display: inline-flex;
+  }
+
+  .backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-sidebar-backdrop);
+    display: block;
+    background: var(--color-sidebar-backdrop);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--duration-side-panel-enter) ease;
+  }
+
+  .backdropVisible {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* Off-canvas: slides in from the left; hidden from focus while closed */
+  .sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: var(--z-sidebar);
+    width: min(var(--layout-sidebar-width), var(--layout-sidebar-drawer-max));
+    height: 100dvh;
+    transform: translateX(-100%);
+    visibility: hidden;
+    transition:
+      transform var(--duration-side-panel-enter) ease,
+      visibility 0s linear var(--duration-side-panel-enter);
+  }
+
+  .sidebarOpen {
+    transform: translateX(0);
+    visibility: visible;
+    box-shadow: var(--shadow-sidebar-drawer);
+    transition:
+      transform var(--duration-side-panel-enter) ease,
+      visibility 0s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar,
+  .sidebarOpen,
+  .backdrop {
+    transition: none;
+  }
+}
+
+.accountMenuItem .itemIcon {
+  color: inherit;
+}

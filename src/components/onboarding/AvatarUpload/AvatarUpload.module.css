@@ -1,0 +1,101 @@
+/* Frame 6 — avatar + "Replace Photo", column, gap 6 */
+.group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: none;
+  gap: var(--space-6);
+}
+
+/* Avatar Upload — 90×90 */
+.upload {
+  position: relative;
+  flex: none;
+  width: var(--size-avatar-upload);
+  height: var(--size-avatar-upload);
+  cursor: pointer;
+}
+
+/* Visually hidden, still focusable for keyboard users */
+.input {
+  position: absolute;
+  width: var(--border-width-default);
+  height: var(--border-width-default);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Avatars — Default type: #D9D9D9 circle, person icon centered */
+.avatar {
+  position: absolute;
+  inset: var(--space-0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: var(--radius-full);
+  background: var(--color-avatar-bg);
+}
+
+/* Photo type — 84.71px, pinned top-left of the 90px slot as in Figma */
+.avatarPhoto {
+  inset: var(--space-0) auto auto var(--space-0);
+  width: var(--size-avatar-photo);
+  height: var(--size-avatar-photo);
+  background: transparent;
+}
+
+/* Error — 2px red border inside the 90px circle */
+.avatarInvalid {
+  border: var(--border-width-ring) solid var(--color-border-error);
+}
+
+.upload:focus-within .avatar {
+  outline: var(--border-width-default) solid var(--color-border-focus);
+  outline-offset: var(--border-width-default);
+}
+
+.icon {
+  width: var(--size-avatar-icon);
+  height: var(--size-avatar-icon);
+  color: var(--color-avatar-icon);
+}
+
+.photo {
+  object-fit: cover;
+}
+
+/* Frame 7 — 22px "+" badge: centre 34px right of the avatar centre, top 68px */
+.badge {
+  position: absolute;
+  top: var(--avatar-badge-top);
+  left: calc(50% - var(--size-avatar-badge) / 2 + var(--avatar-badge-offset-x));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-avatar-badge);
+  height: var(--size-avatar-badge);
+  border-radius: var(--radius-full);
+  background: var(--color-avatar-badge-bg);
+  font-family: var(--type-badge-family);
+  font-weight: var(--type-badge-weight);
+  font-size: var(--type-badge-size);
+  line-height: var(--type-badge-line);
+  color: var(--color-avatar-badge-text);
+}
+
+/* "Replace Photo" — Inter 13/16 Medium, underlined */
+.replace {
+  font-family: var(--type-field-label-family);
+  font-weight: var(--type-field-label-weight);
+  font-size: var(--type-field-label-size);
+  line-height: var(--type-field-label-line);
+  text-decoration-line: underline;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+
+.replace:hover {
+  color: var(--color-text-primary);
+}

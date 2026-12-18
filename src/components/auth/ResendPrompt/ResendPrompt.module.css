@@ -1,0 +1,28 @@
+.footnote {
+  flex: none;
+  font-family: var(--type-footnote-family);
+  font-weight: var(--type-footnote-weight);
+  font-size: var(--type-footnote-size);
+  line-height: var(--type-footnote-line);
+  text-align: center;
+  color: var(--color-text-helper);
+}
+
+/* Visually identical to the surrounding text (per Figma), but interactive */
+.action {
+  font: inherit;
+  color: inherit;
+}
+
+.action:hover:not(:disabled) {
+  text-decoration: underline;
+}
+
+.action:disabled {
+  cursor: progress;
+}
+
+.action:focus-visible {
+  outline: var(--border-width-default) solid var(--color-border-focus);
+  outline-offset: var(--border-width-default);
+}

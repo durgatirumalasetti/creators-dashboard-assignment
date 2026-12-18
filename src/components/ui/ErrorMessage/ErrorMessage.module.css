@@ -1,0 +1,39 @@
+/* Upload Error Message — row, gap 6 */
+.message {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-6);
+  font-family: var(--type-helper-family);
+  font-weight: var(--type-helper-weight);
+  font-size: var(--type-helper-size);
+  line-height: var(--type-helper-line);
+  color: var(--color-text-error);
+}
+
+.icon {
+  flex: none;
+  width: var(--size-icon-sm);
+  height: var(--size-icon-sm);
+  color: var(--color-icon-error);
+}
+
+.iconNeutral {
+  color: var(--color-icon-primary);
+}
+
+.upload {
+  text-align: center;
+}
+
+/* Under a textfield — Frame: row, centred, gap 6, full width */
+.field {
+  align-self: stretch;
+  align-items: center;
+  text-align: start;
+  color: var(--color-field-error);
+}
+
+.field .icon {
+  width: var(--size-icon-xs);
+  height: var(--size-icon-xs);
+}

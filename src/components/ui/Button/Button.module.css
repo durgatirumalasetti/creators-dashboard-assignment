@@ -1,0 +1,199 @@
+.button {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.button:focus-visible {
+  outline: var(--border-width-default) solid var(--color-border-focus);
+  outline-offset: var(--border-width-default);
+}
+
+.button:disabled {
+  cursor: not-allowed;
+}
+
+/* Press feedback — the button dips slightly while held */
+.button {
+  transition:
+    background-color var(--duration-press) ease,
+    border-color var(--duration-press) ease,
+    transform var(--duration-press) ease;
+}
+
+.button:active:not(:disabled) {
+  transform: scale(var(--scale-press));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+
+  .button:active:not(:disabled) {
+    transform: none;
+  }
+}
+
+.fullWidth {
+  align-self: stretch;
+  width: 100%;
+}
+
+.icon {
+  display: inline-flex;
+  flex: none;
+}
+
+/* =====================================================================
+ * Sizes
+ * ===================================================================== */
+.sm {
+  padding: var(--space-8) var(--space-16);
+}
+
+.md {
+  padding: var(--space-12) var(--space-24);
+}
+
+.lg {
+  padding: var(--space-8) var(--space-24);
+}
+
+/* =====================================================================
+ * Product design-system variants (Typography/Label)
+ * ===================================================================== */
+.primary,
+.accent,
+.blocked,
+.social {
+  font-family: var(--font-family-ui);
+  font-weight: var(--type-label-weight);
+  font-size: var(--type-label-size);
+  line-height: var(--type-label-line);
+}
+
+.primary,
+.accent,
+.blocked {
+  height: var(--size-button-lg);
+  border-radius: var(--radius-md);
+  background: var(--color-button-primary-bg);
+  color: var(--color-button-primary-text);
+}
+
+.accent {
+  background: var(--color-button-accent-bg);
+  color: var(--color-button-accent-text);
+}
+
+/* Blocked by a form error — stays legible grey (Figma #8A8A94), not the pale disabled look */
+.blocked,
+.blocked:disabled {
+  background: var(--color-button-blocked-bg);
+  color: var(--color-button-blocked-text);
+}
+
+.primary:disabled,
+.accent:disabled {
+  background: var(--color-surface-disabled);
+  color: var(--color-text-disabled);
+}
+
+.social {
+  gap: var(--space-10);
+  border: var(--border-width-default) solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-subtle);
+  color: var(--color-text-primary);
+}
+
+.social:hover:not(:disabled) {
+  border-color: var(--color-border-default);
+  background: var(--color-surface-subtle-hover);
+}
+
+/* Text-only secondary action (e.g. "Cancel"): Inter 14/17 Medium */
+.ghost {
+  padding: var(--space-14) var(--space-0);
+  background: var(--color-surface-card);
+  font-family: var(--font-family-base);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-sm);
+  color: var(--color-text-secondary);
+}
+
+.ghost:hover:not(:disabled) {
+  color: var(--color-text-primary);
+}
+
+/* =====================================================================
+ * Lo-fi landing variants
+ * ===================================================================== */
+.lofiDark,
+.lofiPrimary,
+.lofiOutline {
+  align-items: flex-start;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-family-base);
+  font-weight: var(--font-weight-regular);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-sm);
+}
+
+.lofiDark {
+  background: var(--color-neutral-900);
+  color: var(--color-text-inverse);
+}
+
+.lofiPrimary {
+  background: var(--color-neutral-700);
+  color: var(--color-text-inverse);
+}
+
+.lofiOutline {
+  background: transparent;
+  color: var(--color-neutral-700);
+  border: var(--border-width-default) solid var(--color-border-default);
+}
+
+/* =====================================================================
+ * Typeface override — Inter 16/24 Medium (onboarding cards)
+ * Declared last so it wins over the variant's font at equal specificity.
+ * ===================================================================== */
+.typefaceBase {
+  font-family: var(--font-family-base);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--type-body-size);
+  line-height: var(--type-body-line);
+}
+
+/* =====================================================================
+ * 3g — "Skip to Dashboard": outlined, Inter 16/19 Regular
+ * ===================================================================== */
+.outline {
+  border: var(--border-width-default) solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--color-paper-50);
+  font-family: var(--font-family-base);
+  font-weight: var(--font-weight-regular);
+  font-size: var(--type-feature-size);
+  line-height: var(--type-feature-line);
+  color: var(--color-text-primary);
+}
+
+/* Extra-large (64px) — website step actions. Declared after the variants
+ * so its height overrides theirs. */
+.xl {
+  height: var(--size-button-xl);
+  padding: var(--space-8) var(--space-24);
+}
+
+.typefaceBase.xl {
+  line-height: var(--type-feature-line);
+}

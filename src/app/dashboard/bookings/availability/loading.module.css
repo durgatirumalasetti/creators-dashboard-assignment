@@ -1,0 +1,25 @@
+.block {
+  border-radius: var(--radius-card-sm);
+  background: var(--color-availability-fill);
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+.weekly {
+  height: 600px;
+}
+
+.sideCard {
+  height: 220px;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .block {
+    animation: none;
+  }
+}

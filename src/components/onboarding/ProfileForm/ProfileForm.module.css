@@ -1,0 +1,55 @@
+/* Title + subtitle are separate auto-layout children in Figma (card gap 24 between them) */
+.heading {
+  display: contents;
+}
+
+/* "Complete your profile" — Inter 28/34 Bold */
+.title {
+  font-family: var(--type-title-family);
+  font-weight: var(--type-title-weight);
+  font-size: var(--type-title-size);
+  line-height: var(--type-title-line);
+  text-align: center;
+  color: var(--color-text-primary);
+}
+
+/* "This is how fans will see you." — Inter 14/17 */
+.subtitle {
+  font-family: var(--type-body-sm-family);
+  font-weight: var(--type-body-sm-weight);
+  font-size: var(--type-body-sm-size);
+  line-height: var(--type-body-sm-line);
+  text-align: center;
+  color: var(--color-text-secondary);
+}
+
+/* Field Row — Name: two equal columns, gap 12 */
+.nameRow,
+.fullRow {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  align-self: stretch;
+  gap: var(--space-12);
+}
+
+/* "creators.app/username" — Inter 12/15, centered */
+.publicUrl {
+  font-family: var(--type-helper-family);
+  font-weight: var(--type-helper-weight);
+  font-size: var(--type-helper-size);
+  line-height: var(--type-helper-line);
+  text-align: center;
+  color: var(--color-text-helper);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+  .nameRow {
+    flex-direction: column;
+  }
+
+  .nameRow > * {
+    align-self: stretch;
+  }
+}

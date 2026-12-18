@@ -1,0 +1,21 @@
+.shell {
+  display: flex;
+  min-height: 100vh;
+  background: var(--color-surface-card);
+}
+
+/* Each page sets its own padding — the frames differ (40px vs 28px top). */
+.main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  font-family: var(--font-family-ui);
+}
+
+/* ≤1024px the sidebar becomes a top bar + slide-in drawer */
+@media (max-width: 1024px) {
+  .shell {
+    flex-direction: column;
+  }
+}

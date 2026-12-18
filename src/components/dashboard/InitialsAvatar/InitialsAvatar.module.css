@@ -1,0 +1,17 @@
+.avatar {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-avatar-sm);
+  height: var(--size-avatar-sm);
+  border-radius: var(--radius-full);
+  background: var(--color-avatar-initials-bg);
+  color: var(--color-avatar-initials-text);
+  font-family: var(--font-family-manrope);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-xs);
+  line-height: 16px;
+  letter-spacing: var(--letter-spacing-avatar);
+  text-align: center;
+}

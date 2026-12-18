@@ -1,0 +1,105 @@
+/* Native <dialog>, centred by the browser; Esc and the scrim mean "Keep editing". */
+.dialog {
+  width: var(--layout-confirm-modal-width);
+  max-width: calc(100vw - 2 * var(--space-24));
+  margin: auto; /* the global reset zeroes the browser’s centring */
+  padding: var(--space-0);
+  border: none;
+  border-radius: var(--radius-modal);
+  background: var(--color-surface-card);
+  box-shadow: var(--shadow-modal);
+  color: var(--color-text-primary);
+}
+
+.dialog::backdrop {
+  background: var(--color-scrim);
+}
+
+:global(html):has(.dialog[open]) {
+  overflow: hidden;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-confirm-modal);
+  padding: var(--padding-confirm-modal);
+}
+
+.title {
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--type-confirm-title-size);
+  line-height: var(--type-confirm-title-line);
+  color: var(--color-ink-950);
+}
+
+.body {
+  font-size: var(--font-size-sm);
+  line-height: var(--type-ui-14-relaxed-line);
+  color: var(--color-text-secondary);
+}
+
+.footer {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-10);
+}
+
+.discard,
+.save {
+  display: inline-flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  padding: var(--padding-save);
+  border-radius: var(--radius-control);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-sm);
+  line-height: var(--type-dashboard-subtitle-line);
+}
+
+.discard {
+  border: var(--border-width-default) solid var(--color-availability-border);
+  background: var(--color-surface-card);
+  color: var(--color-ink-950);
+}
+
+.discard:hover:not(:disabled) {
+  border-color: var(--color-ink-950);
+}
+
+.save {
+  background: var(--color-ink-950);
+  color: var(--color-white);
+}
+
+.save[aria-disabled="true"] {
+  background: var(--color-button-saving-bg);
+  cursor: progress;
+}
+
+.discard:disabled,
+.keep:disabled {
+  cursor: not-allowed;
+  opacity: var(--opacity-disabled-action);
+}
+
+.keep {
+  align-self: stretch;
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-caption);
+  line-height: var(--type-ui-13-line);
+  text-align: center;
+  color: var(--color-ink-900);
+}
+
+.keep:hover:not(:disabled) {
+  text-decoration: underline;
+}
+
+.discard:focus-visible,
+.save:focus-visible,
+.keep:focus-visible {
+  outline: var(--border-width-default) solid var(--color-border-focus);
+  outline-offset: var(--border-width-default);
+}

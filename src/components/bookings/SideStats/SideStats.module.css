@@ -1,0 +1,56 @@
+.stats {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.pair {
+  display: flex;
+  gap: var(--space-16);
+}
+
+.card {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-8);
+  min-width: 0;
+  padding: var(--padding-side-stat);
+  border: var(--border-width-default) solid var(--color-bookings-border);
+  border-radius: var(--radius-calls-card);
+}
+
+.wide {
+  padding: var(--padding-side-stat-wide);
+}
+
+.label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-caption);
+  line-height: var(--type-ui-13-line);
+  color: var(--color-text-secondary);
+}
+
+.icon {
+  flex: none;
+  width: var(--size-icon-sm);
+  height: var(--size-icon-sm);
+}
+
+.value {
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--type-side-stat-value-size);
+  line-height: var(--type-side-stat-value-line);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-ink-950);
+}
+
+.note {
+  font-size: var(--font-size-xs);
+  line-height: var(--type-caption-line);
+  color: var(--color-text-muted-ui);
+}

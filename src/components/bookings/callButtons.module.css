@@ -1,0 +1,56 @@
+/* Small buttons shared by the request cards and the upcoming list (C48). */
+.outline,
+.dark,
+.live {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+  padding: var(--padding-call-button);
+  border-radius: var(--radius-control);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-caption);
+  line-height: var(--type-ui-13-line);
+}
+
+.outline {
+  border: var(--border-width-default) solid var(--color-bookings-border);
+  background: var(--color-surface-card);
+  color: var(--color-ink-950);
+}
+
+.outline:hover {
+  border-color: var(--color-ink-950);
+}
+
+.dark {
+  background: var(--color-ink-950);
+  color: var(--color-white);
+}
+
+.dark:hover {
+  background: var(--color-ink-900);
+}
+
+/* C50 — join a call that has already started */
+.live {
+  background: var(--color-live-button-bg);
+  color: var(--color-white);
+}
+
+.live:hover {
+  background: var(--color-live-button-bg-hover);
+}
+
+.icon {
+  width: var(--size-icon-xs);
+  height: var(--size-icon-xs);
+}
+
+.outline:focus-visible,
+.dark:focus-visible,
+.live:focus-visible {
+  outline: var(--border-width-default) solid var(--color-border-focus);
+  outline-offset: var(--border-width-default);
+}

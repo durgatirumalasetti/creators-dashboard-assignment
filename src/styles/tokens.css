@@ -1,0 +1,1012 @@
+/*
+ * Design tokens — single source of truth for every visual value.
+ * All values are taken from the Figma file (Dev Mode).
+ * Components must reference these variables; never hardcode values.
+ */
+:root {
+  /* =====================================================================
+   * Lo-fi landing palette (Dummy landing page frame)
+   * ===================================================================== */
+  --color-white: #ffffff;
+  --color-neutral-50: #fafafa;
+  --color-neutral-100: #f5f5f5;
+  --color-neutral-300: #d9d9d9;
+  --color-neutral-400: #bfbfbf;
+  --color-neutral-450: #b3b3b3;
+  --color-neutral-500: #8c8c8c;
+  --color-neutral-550: #808080;
+  --color-neutral-600: #737373;
+  --color-neutral-700: #4d4d4d;
+  --color-neutral-800: #333333;
+  --color-neutral-900: #1e1e1e;
+  --color-black: #000100;
+
+  --color-bg-page: var(--color-white);
+  --color-bg-nav: var(--color-neutral-100);
+  --color-bg-hero: var(--color-neutral-50);
+  --color-bg-placeholder: var(--color-neutral-300);
+  --color-bg-logo-placeholder: var(--color-neutral-400);
+  --color-text-heading: var(--color-neutral-800);
+  --color-text-body: var(--color-neutral-600);
+  --color-text-muted: var(--color-neutral-500);
+  --color-text-strong: var(--color-black);
+  --color-text-inverse: var(--color-white);
+  --color-border-default: var(--color-neutral-450);
+
+  /* =====================================================================
+   * Product design system palette (auth + app screens)
+   * ===================================================================== */
+  --color-violet-600: #592eff; /* accent CTA */
+  --color-ink-975: #17171c; /* OTP digits */
+  --color-ink-550: #73737a; /* "Try:" label */
+  --color-gray-100: #f2f2f5; /* suggestion chip */
+  --color-ink-950: #18171d; /* primary button surface */
+  --color-ink-900: #353241; /* primary text, icons */
+  --color-ink-700: #5f5f69; /* secondary text */
+  --color-ink-600: #6c6c77; /* placeholder text */
+  --color-ink-400: #a6a6ad; /* disabled text */
+  --color-gray-200: #e6e6e8; /* disabled surface */
+  --color-line-200: #e2e0e6; /* borders */
+  --color-line-100: #f0eeeb; /* dividers */
+  --color-paper-50: #fafaf8; /* subtle surface */
+  --color-paper-100: #f1f0ec; /* chip surface */
+
+  --color-text-primary: var(--color-ink-900);
+  --color-text-secondary: var(--color-ink-700);
+  --color-text-placeholder: var(--color-ink-600);
+  --color-text-disabled: var(--color-ink-400);
+  --color-text-helper: var(--color-ink-600);
+  --color-text-emphasis: var(--color-ink-950); /* text links, "Edit" */
+  --color-text-code: var(--color-ink-975); /* OTP digit value */
+  --color-icon-primary: var(--color-ink-900);
+  --color-icon-secondary: var(--color-ink-700);
+
+  --color-surface-card: var(--color-white);
+  --color-surface-input: var(--color-white);
+  --color-surface-subtle: var(--color-paper-50);
+  --color-surface-disabled: var(--color-gray-200);
+  --color-surface-chip: var(--color-paper-100);
+  --color-surface-subtle-hover: var(--color-paper-100); /* social button hover */
+
+  --color-border-subtle: var(--color-line-200);
+  --color-border-focus: var(--color-ink-900);
+  --color-divider: var(--color-line-100);
+
+  /* Avatar — Default (empty) type */
+  --color-avatar-bg: var(--color-neutral-300);
+  --color-avatar-icon: var(--color-neutral-550);
+  --color-avatar-badge-bg: var(--color-ink-900);
+  --color-avatar-badge-text: var(--color-white);
+
+  /* Crop Photo dialog */
+  --color-scrim-light: rgba(255, 255, 255, 0.17);
+  --color-crop-dim: rgba(0, 0, 0, 0.3);
+  --color-crop-ring: var(--color-white);
+  --color-slider-track: var(--color-line-200);
+  --color-slider-thumb: var(--color-neutral-300);
+
+  /* Button — primary */
+  --color-button-primary-bg: var(--color-ink-950);
+  --color-button-primary-text: var(--color-white);
+
+  /* Button — accent (PRO-002 "Continue" once a photo is set) */
+  --color-button-accent-bg: var(--color-violet-600);
+  --color-button-accent-text: var(--color-white);
+
+  /* Overlays behind auth dialogs ("Frame 1" = light, "Desktop - 2" = frosted) */
+  --color-overlay-light: rgba(255, 255, 255, 0.8);
+  --blur-overlay-light: 2px;
+  --color-overlay-frosted: rgba(255, 255, 255, 0.5);
+  --blur-overlay-frosted: 9.3px;
+
+  /* Placeholder checker (Brand Mark "Checker.png") */
+  --color-checker-light: #fafafa;
+  --color-checker-dark: #ebebeb;
+  --size-checker-cell: 4.5px;
+
+  /* =====================================================================
+   * Typography
+   * ===================================================================== */
+  --font-family-base: var(--font-inter), "Inter", system-ui, sans-serif;
+  --font-family-ui: var(--font-geist), "Geist", system-ui, sans-serif;
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --font-size-title: 28px;
+  --font-size-dialog-title: 22px;
+  --font-size-xs: 12px;
+  --font-size-sm: 14px;
+  --font-size-caption: 13px;
+  --font-size-md: 16px;
+  --font-size-lg: 18px;
+  --font-size-xl: 20px;
+  --font-size-display: 48px;
+
+  --line-height-xs: 15px;
+  --line-height-sm: 17px;
+  --line-height-caption: 16px;
+  --line-height-title: 34px;
+  --line-height-dialog-title: 27px;
+  --line-height-lg: 22px;
+  --line-height-display: 58px;
+
+  --letter-spacing-eyebrow: 0.1em;
+
+  /* Typography/Subheading Large — 20/28 SemiBold */
+  --type-subheading-lg-size: var(--font-size-xl);
+  --type-subheading-lg-line: 28px;
+  --type-subheading-lg-weight: var(--font-weight-semibold);
+
+  /* Typography/Subheading — 18/28 Medium */
+  --type-subheading-size: var(--font-size-lg);
+  --type-subheading-line: 28px;
+  --type-subheading-weight: var(--font-weight-medium);
+
+  /* Helper text — Inter 12/15 Regular (hand-set in Figma, e.g. "Password Requirements") */
+  --type-helper-family: var(--font-family-base);
+  --type-helper-size: var(--font-size-xs);
+  --type-helper-line: var(--line-height-xs);
+  --type-helper-weight: var(--font-weight-regular);
+
+  /* Footnote — Inter 13/16 Regular (hand-set in Figma, e.g. "Didn't get it? Resend link") */
+  --type-footnote-family: var(--font-family-base);
+  --type-footnote-size: var(--font-size-caption);
+  --type-footnote-line: var(--line-height-caption);
+  --type-footnote-weight: var(--font-weight-regular);
+
+  /* Typography/Body — 16/24 Regular */
+  --type-body-size: var(--font-size-md);
+  --type-body-line: 24px;
+  --type-body-weight: var(--font-weight-regular);
+
+  /* Typography/Label — 16/24 SemiBold */
+  --type-label-size: var(--font-size-md);
+  --type-label-line: 24px;
+  --type-label-weight: var(--font-weight-semibold);
+
+  /* Onboarding card (hand-set Inter in Figma) */
+  --type-title-family: var(--font-family-base); /* "Complete your profile" 28/34 Bold */
+  --type-title-size: var(--font-size-title);
+  --type-title-line: var(--line-height-title);
+  --type-title-weight: var(--font-weight-bold);
+  --type-body-sm-family: var(--font-family-base); /* 14/17 Regular */
+  --type-body-sm-size: var(--font-size-sm);
+  --type-body-sm-line: var(--line-height-sm);
+  --type-body-sm-weight: var(--font-weight-regular);
+  --type-field-label-family: var(--font-family-base); /* 13/16 Medium */
+  --type-field-label-size: var(--font-size-caption);
+  --type-field-label-line: var(--line-height-caption);
+  --type-field-label-weight: var(--font-weight-medium);
+  --type-dialog-title-family: var(--font-family-base); /* "Crop your photo" 22/27 Bold */
+  --type-dialog-title-size: var(--font-size-dialog-title);
+  --type-dialog-title-line: var(--line-height-dialog-title);
+  --type-dialog-title-weight: var(--font-weight-bold);
+  --type-badge-family: var(--font-family-base); /* "+" 14/17 Bold */
+  --type-badge-size: var(--font-size-sm);
+  --type-badge-line: var(--line-height-sm);
+  --type-badge-weight: var(--font-weight-bold);
+
+  /* Typography/Caption — Geist 12/16 Regular */
+  --type-caption-size: var(--font-size-xs);
+  --type-caption-line: var(--line-height-caption);
+  --type-caption-weight: var(--font-weight-regular);
+
+  /* OTP digit — Inter 20/24 Medium (hand-set in Figma) */
+  --type-code-family: var(--font-family-base);
+  --type-code-size: var(--font-size-xl);
+  --type-code-line: 24px;
+  --type-code-weight: var(--font-weight-medium);
+
+  /* =====================================================================
+   * Spacing
+   * ===================================================================== */
+  --space-0: 0px;
+  --space-2: 2px;
+  --space-4: 4px;
+  --space-6: 6px;
+  --space-8: 8px;
+  --space-10: 10px;
+  --space-12: 12px;
+  --space-14: 14px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-48: 48px;
+  --space-96: 96px;
+
+  /* =====================================================================
+   * Radius
+   * ===================================================================== */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-card-compact: 16px;
+  --radius-dialog: 20px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* =====================================================================
+   * Borders & elevation
+   * ===================================================================== */
+  --border-width-default: 1px;
+  --border-width-ring: 2px;
+
+  /* Elevation/MD — floating elements above page content */
+  --shadow-md: 0px 4px 12px rgba(0, 0, 0, 0.08);
+
+  /* Onboarding card shadow */
+  --shadow-card-compact: 0px 4px 16px rgba(0, 0, 0, 0.06);
+
+  /* Modal dialogs (Crop Photo Card) */
+  --shadow-dialog: 0px 12px 40px rgba(0, 0, 0, 0.25);
+  --shadow-slider-thumb: 0px 1px 3px rgba(0, 0, 0, 0.15);
+  /* Crop Ring dims everything outside it with a huge spread shadow */
+  --shadow-crop-dim: 0px 0px 0px 2000px var(--color-crop-dim);
+
+  /* =====================================================================
+   * Component sizes
+   * ===================================================================== */
+  --size-icon-xs: 14px;
+  --padding-suggestion-chip: var(--space-4) var(--space-10);
+  --size-icon-sm: 16px;
+  --size-icon-md: 20px;
+  --size-control-lg: 56px; /* Textfield */
+  --size-button-lg: 48px; /* Primary button */
+  --size-brand-mark: 72px;
+  --size-avatar-upload: 90px;
+  --size-avatar-icon: 45px;
+  --size-avatar-photo: 84.71px; /* Photo type inside the 90px slot (PRO-002) */
+  --size-avatar-badge: 22px;
+  --size-crop-status-circle: 56px; /* "Upload failed" icon disc */
+  --size-crop-status-icon: 28px;
+  /* 140 / 376 — status top inside the square crop well (percent of width) */
+  --crop-status-top: 37.234%;
+  --avatar-badge-offset-x: 34px; /* badge centre, right of avatar centre */
+  --avatar-badge-top: 68px;
+  --size-crop-preview: 376px;
+  --crop-ring-ratio: calc(280 / 376); /* ring 280px inside the 376px preview — keep in sync with CROP.ringRatio */
+  --size-slider-track: 4px;
+  --size-slider-thumb: 18px;
+  --crop-actions-columns: 158fr 206fr; /* Cancel / Save Photo widths from Figma */
+  --size-otp-cell: var(--size-control-lg); /* OTP Digit 56×56 */
+  --size-field-trailing-slot: calc(var(--space-16) + var(--size-icon-md) + var(--space-16)); /* input padding-right when a trailing icon is shown */
+
+  /* =====================================================================
+   * Layout
+   * ===================================================================== */
+  --layout-page-width: 1440px;
+  --layout-auth-card-width: 560px;
+  --layout-auth-card-compact-width: 440px; /* onboarding cards */
+  --layout-dialog-width: 440px; /* Crop Photo Card */
+
+  /* Stacking */
+  --z-backdrop: 0;
+  --z-dialog: 1;
+
+  /* Landing — nav */
+  --landing-nav-logo-width: 110px;
+  --landing-nav-logo-height: 24px;
+  --landing-nav-auth-width: 466.67px;
+  --landing-nav-signin-width: 298px;
+
+  /* Landing — hero */
+  --landing-hero-min-height: 1331px;
+  --landing-hero-headline-width: 760px;
+  --landing-hero-description-width: 560px;
+  --landing-hero-image-width: 1000px;
+  --landing-hero-image-height: 460px;
+  --landing-hero-image-ratio: 1000 / 460;
+
+  /* Mobile overrides (no mobile frames in Figma; scaled from desktop) */
+  --font-size-display-mobile: 32px;
+  --line-height-display-mobile: 40px;
+  --font-size-lg-mobile: 16px;
+  --line-height-lg-mobile: 20px;
+  --space-auth-card-mobile: 24px;
+
+  /* ---------- Breakpoints (reference only; CSS vars can't be used in @media) ----------
+   * tablet: 1024px, mobile: 768px, small: 480px
+   */
+}
+
+/* =======================================================================
+ * 3g — Your Website (Preview + Customize)
+ * ======================================================================= */
+:root {
+  /* ---------- Palette additions ---------- */
+  --color-stone-300: #d0cecb; /* media placeholder tile */
+  --color-ink-850: #242429; /* video surface */
+  --color-ink-500: #666673; /* video placeholder icon */
+  --color-ink-450: #8a8a94; /* scrollbar thumb */
+  --color-neutral-350: #d1d1d1; /* browser chrome dots */
+  --color-blue-50: #e6ecff;
+  --color-blue-700: #3753ca;
+  --color-red-50: #fce9e9;
+  --color-red-500: #e5484d; /* error border / icon */
+  --color-red-600: #db332e; /* field error (weak password) */
+  --color-red-800: #9c2226;
+  --color-text-error: var(--color-red-800);
+  --color-border-error: var(--color-red-500);
+  --color-icon-error: var(--color-red-500);
+  /* Textfield error state + the message under it */
+  --color-field-error: var(--color-red-600);
+  /* Continue while the form is blocked by an error ("A profile photo is required") */
+  --color-button-blocked-bg: var(--color-ink-450);
+  --color-button-blocked-text: var(--color-white);
+  --color-amber-50: #fcf2e0;
+  --color-amber-800: #8a5b0a;
+  --color-coral-400: #ff6666; /* live / event dot */
+  --color-plum-950: #1f192f; /* announcement gradient end */
+  --color-white-a08: rgba(255, 255, 255, 0.08);
+  --color-white-a16: rgba(255, 255, 255, 0.16);
+  --color-white-a75: rgba(255, 255, 255, 0.75);
+  --color-white-a92: rgba(255, 255, 255, 0.92);
+  --color-black-a42: rgba(0, 0, 0, 0.42);
+  --color-black-a55: rgba(0, 0, 0, 0.55);
+  --color-black-a60: rgba(0, 0, 0, 0.6);
+
+  /* Theme swatches ("Make it yours") */
+  --color-swatch-purple: var(--color-violet-600);
+  --color-swatch-charcoal: var(--color-black);
+  --color-swatch-orange: #ff4d00;
+  --color-swatch-red: #e9281f;
+  --color-swatch-selected: var(--color-ink-975);
+
+  /* Extra preview typefaces (loaded by the website step) */
+  --font-family-figtree: var(--font-figtree), "Figtree", system-ui, sans-serif;
+  --font-family-dm-sans: var(--font-dm-sans), "DM Sans", system-ui, sans-serif;
+  --font-family-urbanist: var(--font-urbanist), "Urbanist", system-ui, sans-serif;
+
+  /* ---------- Page (real px) ---------- */
+  --type-page-title-size: 30px; /* "Here's your website" Inter 30/36 Bold */
+  --type-page-title-line: 36px;
+  --type-page-subtitle-size: 15px; /* Inter 15/18 */
+  --type-page-subtitle-line: 18px;
+  --type-panel-title-size: var(--font-size-xl); /* "Make it yours" Inter 20/24 Bold */
+  --type-panel-title-line: 24px;
+  --type-swatch-label-size: 11px; /* Inter 11/13 */
+  --type-swatch-label-line: 13px;
+  --type-font-sample-size: var(--font-size-lg); /* "Aa" 18/22 */
+  --type-font-sample-line: 22px;
+  /* Geist and DM Sans "Aa" set at 18/23 in Figma (rows 45px vs 44px) */
+  --type-font-sample-line-tall: 23px;
+  --type-feature-size: var(--font-size-md); /* Inter 16/19 */
+  --type-feature-line: 19px;
+
+  --layout-website-max-width: var(--layout-page-width);
+  --layout-website-preview-width: 800px;
+  --layout-website-panel-width: 512px;
+  --layout-website-preview-height: 763px;
+  --layout-website-column-gap: 23px;
+  --layout-website-panel-offset: var(--space-4); /* panel sits 4px lower than the browser */
+  --layout-website-side-gap: 13px;
+  --layout-website-header-gap: 42px; /* subtitle → preview */
+  --layout-website-actions-gap: 17px;
+  --layout-website-complete-width: 278px; /* fixed in Figma; Skip fills the rest (217) */
+  --layout-website-actions-top: 42px; /* preview → action buttons */
+  --layout-website-features-height: 172px; /* fixed in Figma (content is 161) */
+
+  --shadow-browser: 0px 8px 24px rgba(0, 0, 0, 0.08);
+  --size-browser-bar: 44px;
+  --size-browser-dot: 8px;
+  --padding-browser-url: 5px 12px;
+  --size-scrollbar: 9px;
+  --border-width-scrollbar-thumb: 1px; /* 9px track, 7px thumb */
+  --radius-panel-option: 10px;
+  --border-width-selected: 1.5px;
+  --size-swatch: 48px;
+  --size-swatch-dot: 36px;
+  --size-feature-icon: 19px;
+  --size-button-xl: 64px;
+  --padding-panel: 28px;
+  --padding-font-option: 10px 14px;
+
+  /* ---------- Creator site preview ----------
+   * The site is authored at 1440px and shown at Figma's 791px (zoom 0.549305),
+   * so every --site-* value below is the full-size (1440) measurement.
+   */
+  --site-zoom: 0.549305;
+  --site-width: 1440px;
+  --site-header-height: 72px;
+  --site-header-padding: 0 var(--space-40);
+  --site-nav-gap: var(--space-32);
+  --site-footer-padding: var(--space-32) var(--site-gutter) var(--space-24);
+  --site-nav-underline: 2px;
+  --site-gutter: 80px;
+  --site-main-padding: 30px var(--site-gutter) var(--space-96);
+  --site-col-profile: 384px;
+  --site-col-feed: 550px;
+  --site-col-side: 300px;
+  --site-col-gap: 23px;
+  --site-section-gap: 25px;
+  --site-feed-gap: 14px;
+  --site-post-gap: 12px;
+
+  --site-radius-card: 24px;
+  --site-radius-card-bottom: 16px;
+  --site-radius-media: 16px;
+  --site-radius-pill: 18px;
+  --site-radius-control: 10px;
+  --site-radius-badge: 7px;
+  --site-radius-player: 14px;
+
+  --site-hero-height: 400px;
+  --site-avatar: 108px;
+  --site-avatar-ring: 3px;
+  --site-avatar-padding: 6px;
+  --site-profile-info-top: 347px;
+  --site-profile-info-width: 340px;
+  --site-profile-info-gap: 15px;
+  --site-button-height: 50px;
+  --site-connect-height: 48px;
+  --site-highlight-size: 60px;
+
+  --site-media-height: 340px;
+  --site-media-main: 319px;
+  --site-media-gap: 3px;
+  --site-reel-width: 248px;
+  --site-reel-height: 440px;
+  --site-video-height: 309px;
+  --site-photo-height: 280px;
+  --site-play-button: 52px;
+  --site-poll-option: 40px;
+  --site-audio-height: 60px;
+  --site-audio-play: 38px;
+  --site-banner-height: 280px;
+  --site-banner-orb: 220px;
+  --site-banner-orb-offset: 160px -80px; /* left / top */
+  --site-dot: 6px;
+  --site-dot-active: 16px;
+
+  --site-icon-xs: 11px;
+  --site-icon-sm: 13px;
+  --site-icon-md: 16px;
+  --site-icon-lg: 19px;
+  --site-icon-xl: 24px;
+  --site-icon-video: 26px;
+  --site-icon-social: 20px;
+  --site-icon-control: 14px; /* caret, unlock lock, audio play */
+  --site-icon-sparkle: 15px;
+  --site-icon-play: 18px; /* reel play */
+
+  /* Odd Figma spacings (preview values ÷ 0.549305) */
+  --site-gap-tight: 5px; /* pinned, connect caret, plan name → price */
+  --site-highlights-gap: 18px;
+  --site-post-trailing: 9px; /* empty space under every post */
+  --site-badge-padding: 4px 9px; /* status badges, duration chips */
+  --site-chip-height: 38px;
+  --site-poll-padding: 0 8px 0 14px;
+  --site-audio-padding: 0 11px;
+  --site-audio-gap: 15px;
+  --site-eyebrow-padding: 5px 10px;
+  --site-plans-gap: 13px;
+  --site-plan-gap: 9px;
+  --site-sticky-badge-padding: 13px 18px;
+  --site-sticky-badge-offset: 40px; /* above the footer */
+  --site-footer-row-height: 32px;
+  --site-footer-divider-margin: var(--space-24) 0 17px;
+  --site-footer-cta-padding: 11px 20px;
+
+  --site-shadow-badge: 0px 6px 16px rgba(0, 0, 0, 0.18);
+  /* Figma: 0 → 0.6 black over 346px starting 205px down the 400px hero */
+  --site-overlay-gradient: linear-gradient(180deg, rgba(0, 0, 0, 0) 51%, rgba(0, 0, 0, 0.34) 100%);
+
+  /* Bokeh sparkle over locked media (decorative) */
+  --site-pattern-bokeh:
+    radial-gradient(circle at 29% 68%, rgba(255, 255, 255, 0.7) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 81% 15%, rgba(255, 255, 255, 0.4) 0 1.5px, transparent 2px),
+    radial-gradient(circle at 75% 18%, rgba(255, 217, 140, 0.4) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 8% 43%, rgba(255, 255, 255, 0.7) 0 1.5px, transparent 2px),
+    radial-gradient(circle at 44% 91%, rgba(255, 255, 255, 0.45) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 36% 31%, rgba(255, 255, 255, 0.7) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 96% 37%, rgba(255, 255, 255, 0.4) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 23% 16%, rgba(255, 217, 140, 0.75) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 11% 74%, rgba(255, 217, 140, 0.64) 0 1.5px, transparent 2px),
+    radial-gradient(circle at 58% 31%, rgba(255, 255, 255, 0.73) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 66% 72%, rgba(255, 255, 255, 0.42) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 84% 61%, rgba(255, 255, 255, 0.6) 0 1.5px, transparent 2px),
+    radial-gradient(circle at 15% 86%, rgba(255, 217, 140, 0.6) 0 1.5px, transparent 2px),
+    radial-gradient(circle at 49% 7%, rgba(255, 217, 140, 0.5) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 70% 94%, rgba(255, 255, 255, 0.78) 0 1px, transparent 1.5px);
+
+  /* Site type scale (Geist unless the theme font changes it) */
+  --site-text-2xs: 10px; --site-line-2xs: 13px; /* highlight labels */
+  --site-text-xs: 11px; --site-line-xs: 15px; /* badges */
+  --site-text-sm: 13px; --site-line-sm: 16px; /* meta, "see more" */
+  --site-text-md: 14px; --site-line-md: 18px; /* chips, bio, pills */
+  --site-text-base: 15px; --site-line-base: 20px; /* "Recent" */
+  --site-text-lg: 16px; --site-line-lg: 20px; /* nav, captions */
+  --site-line-button: 24px;
+  --site-text-xl: 18px; --site-line-xl: 24px; /* section titles */
+  --site-text-2xl: 20px; --site-line-2xl: 26px; /* banner title */
+  --site-text-3xl: 22px; --site-line-3xl: 29px; /* name, price */
+  --site-text-4xl: 24px; --site-line-4xl: 31px; /* "+3" */
+}
+
+:root {
+  /* Checker placeholder ("Checker.png") as a reusable background */
+  --pattern-checker: conic-gradient(
+    var(--color-checker-dark) 25%,
+    var(--color-checker-light) 0 50%,
+    var(--color-checker-dark) 0 75%,
+    var(--color-checker-light) 0
+  );
+  --pattern-checker-size: calc(var(--size-checker-cell) * 2) calc(var(--size-checker-cell) * 2);
+
+  /* Sample creator photos — drop Figma exports at these paths; the placeholder shows until then */
+  --site-image-hero: url("/images/site/hero.png");
+  --site-image-avatar: url("/images/site/avatar.png");
+  --site-image-flatlay: url("/images/site/flatlay.jpg");
+}
+
+/* =======================================================================
+ * Dashboard shell + Bookings (C0 — first-time intro)
+ * ======================================================================= */
+:root {
+  /* ---------- Palette additions ---------- */
+  --color-cloud-100: #f5f6f9; /* sidebar surface, step number, chips */
+  --color-ink-800: #2b2b2b; /* initials avatar */
+  --color-mist-400: #aaa8b4; /* hero eyebrow */
+  --color-mist-300: #c8c7d0; /* hero body */
+  --color-mist-500: #9695a0; /* hero footnote */
+  --color-white-a07: rgba(255, 255, 255, 0.07);
+  --color-white-a09: rgba(255, 255, 255, 0.09);
+  --color-white-a12: rgba(255, 255, 255, 0.12);
+
+  --color-dashboard-sidebar-bg: var(--color-cloud-100);
+  --color-dashboard-text-title: var(--color-ink-950);
+  --color-dashboard-badge-bg: var(--color-red-500);
+  --color-dashboard-badge-text: var(--color-white);
+  --color-avatar-initials-bg: var(--color-ink-800);
+  --color-avatar-initials-text: var(--color-white);
+
+  /* Manrope — avatar initials and account text in the sidebar */
+  --font-family-manrope: var(--font-manrope), "Manrope", system-ui, sans-serif;
+
+  /* ---------- Sidebar ---------- */
+  --layout-sidebar-width: 266px;
+  --layout-sidebar-drawer-max: 85vw; /* drawer width cap on narrow phones */
+  --size-sidebar-topbar: 56px;
+  --color-sidebar-backdrop: rgba(0, 0, 0, 0.3);
+  --shadow-sidebar-drawer: 0px 12px 40px rgba(0, 0, 0, 0.18);
+  --z-sidebar-topbar: 5;
+  --z-sidebar-backdrop: 6;
+  --z-sidebar: 7;
+  --padding-sidebar: var(--space-24) var(--space-20);
+  --padding-sidebar-item: 9px var(--space-10);
+  --padding-sidebar-section-label: var(--space-4) var(--space-0) var(--space-6) var(--space-10);
+  --size-sidebar-logo: 24px;
+  --radius-sidebar-logo: 6px;
+  --size-sidebar-pill: 56px; /* "Website Link Pill" */
+  --size-sidebar-item: 42px;
+  --size-sidebar-badge: 18px;
+  --size-avatar-sm: 32px;
+  --type-manrope-xs-size: 11px; /* account email 11/15 */
+  --type-manrope-xs-line: 15px;
+  --type-manrope-sm-size: var(--font-size-caption); /* site link 13/18 Medium */
+  --type-manrope-sm-line: 18px;
+  --type-manrope-md-size: var(--font-size-sm); /* account name 14/19 SemiBold */
+  --type-manrope-md-line: 19px;
+  --letter-spacing-avatar: 0.01em;
+
+  /* ---------- Main column ---------- */
+  --padding-dashboard-main: var(--space-40) var(--space-40) var(--space-48);
+  --type-dashboard-title-size: var(--font-size-title); /* 28/36 SemiBold */
+  --type-dashboard-title-line: 36px;
+  --type-dashboard-subtitle-size: var(--font-size-sm); /* 14/18 */
+  --type-dashboard-subtitle-line: 18px;
+
+  /* ---------- Bookings intro hero ---------- */
+  --padding-bookings-hero: 52px 56px;
+  --gap-bookings-hero-copy: 18px;
+  --type-hero-eyebrow-size: var(--font-size-xs); /* 12/16 SemiBold, 2px tracking */
+  --type-hero-eyebrow-line: 16px;
+  --letter-spacing-hero-eyebrow: 2px;
+  --type-hero-title-size: 38px; /* 38/46 SemiBold */
+  --type-hero-title-line: 46px;
+  --type-hero-body-size: var(--font-size-md); /* 16/25 */
+  --type-hero-body-line: 25px;
+  --type-hero-cta-size: 15px; /* 15/20 SemiBold */
+  --type-hero-cta-line: 20px;
+  --type-hero-footnote-size: var(--font-size-caption); /* 13/17 */
+  --type-hero-footnote-line: 17px;
+  --layout-hero-copy-max-width: 582px;
+  --layout-hero-title-max-width: 492px;
+  --layout-hero-body-max-width: 520px;
+  --size-hero-cta: 48px;
+  --padding-hero-cta: var(--space-14) 22px;
+  --layout-hero-visual-width: 360px;
+  --layout-hero-visual-height: 300px;
+
+  /* Preview card ("New request") floating in the hero visual */
+  --layout-preview-card-width: 260px;
+  --padding-preview-card: var(--space-16);
+  --radius-preview-card: 14px;
+  --radius-preview-button: 10px;
+  --shadow-preview-card: 0px 8px 24px rgba(0, 0, 0, 0.25);
+  --shadow-preview-tag: 0px 8px 24px rgba(0, 0, 0, 0.2);
+  --rotate-preview-card: 3deg;
+  --size-preview-avatar: 24px;
+  --type-preview-avatar-size: 9px; /* 9/12 SemiBold */
+  --type-preview-avatar-line: 12px;
+  --type-preview-sm-size: 11px; /* 11/14 */
+  --type-preview-sm-line: 14px;
+  --type-preview-md-size: var(--font-size-caption); /* 13/17 SemiBold */
+  --type-preview-md-line: 17px;
+  --size-icon-2xs: 12px;
+  --border-width-ring-hero: 1.5px;
+
+  /* ---------- "Get started" card ---------- */
+  --padding-get-started-head: 18px 28px;
+  --padding-get-started-step: var(--space-24) 28px 28px;
+  --letter-spacing-get-started: 1.6px;
+  --size-step-number: 30px;
+  --type-step-title-size: 17px; /* 17/22 SemiBold */
+  --type-step-title-line: 22px;
+  --type-step-body-size: var(--font-size-sm); /* 14/21 */
+  --type-step-body-line: 21px;
+  --size-progress-bar-width: 28px;
+  --size-progress-bar-height: 4px;
+  --radius-progress-bar: 2px;
+  --padding-step-chip: var(--space-4) var(--space-10);
+  --padding-step-button: var(--space-8) var(--space-14);
+}
+
+/* =======================================================================
+ * Bookings — Availability (C5)
+ * ======================================================================= */
+:root {
+  --color-stone-350: #d8d5cf; /* time block border, empty checkbox */
+  --color-ink-475: #8a8a96; /* muted labels ("Copy", "Unavailable") */
+  --color-sand-150: #eceae7; /* Save — nothing to save */
+  --color-ink-425: #a09fa8; /* Save text — nothing to save */
+
+  --color-time-block-border: var(--color-stone-350);
+  --color-text-muted-ui: var(--color-ink-475);
+  --color-button-idle-bg: var(--color-sand-150);
+  --color-button-idle-text: var(--color-ink-425);
+
+  --padding-availability-main: 28px var(--space-40) 96px; /* bottom clears the floating link bar */
+  --type-availability-title-size: 24px; /* 24/31 SemiBold */
+  --type-availability-title-line: 31px;
+  --layout-availability-side-width: 360px;
+
+  --radius-card-sm: 14px;
+  --radius-control: 10px;
+  --radius-checkbox: 5px;
+  --size-checkbox: 20px;
+  --size-checkbox-icon: 13px;
+  --border-width-checkbox: 1.5px;
+  --layout-day-name-width: 100px;
+  --size-time-block: 33px;
+  --size-add-block: 30px;
+  --padding-time-block: 7px var(--space-12);
+  --padding-select-chip: 7px var(--space-10);
+  --padding-timezone: var(--space-10) var(--space-14);
+  --padding-save: 11px 18px;
+  --size-save: 40px;
+  --size-icon-select: 11px;
+
+  --type-ui-xs-size: 10px; /* override month 10/13 SemiBold */
+  --type-ui-xs-line: 13px;
+  --type-ui-12-line: 16px; /* 12/16 */
+  --type-ui-note-line: 18px; /* 12/18 approval note */
+  --type-ui-13-line: 17px; /* 13/17 */
+  --type-ui-13-loose-line: 18px; /* 13/18 card body */
+  --type-ui-15-size: 15px; /* card titles 15/20 */
+  --type-ui-15-line: 20px;
+  --type-ui-16-line: 21px; /* "Weekly hours" 16/21 */
+  --size-status-dot: 8px;
+
+  --padding-link-bar: var(--space-8) var(--space-8) var(--space-8) var(--space-16);
+  --shadow-link-bar: 0px 8px 24px rgba(0, 0, 0, 0.14);
+  --offset-link-bar-right: var(--space-32);
+  --offset-link-bar-bottom: var(--space-24);
+  --z-floating: 2;
+}
+
+/* =======================================================================
+ * Availability — + Add hours (C25)
+ * ======================================================================= */
+:root {
+  --color-ink-300: #bebdc4; /* times already in use */
+  --color-text-disabled-time: var(--color-ink-300);
+
+  --padding-add-hours: var(--space-4) var(--space-6);
+  --size-time-select: 34px;
+  --size-time-select-width: 92px;
+  --border-width-time-select-focus: 0.5px; /* + the 1px border = Figma's 1.5px */
+  --size-add-hours-action: 28px;
+  --layout-time-list-width: 190px;
+  /* 6 options × 31px + 5 × 2px gaps */
+  --size-time-list-max-height: 196px;
+  --radius-time-option: 6px;
+  --z-popover: 3;
+}
+
+/* =======================================================================
+ * Availability + sidebar — warm greys (C25)
+ * ======================================================================= */
+:root {
+  --color-paper-25: #fafaf8; /* sidebar website pill, account block */
+  --color-sand-100: #f3f2f0; /* add-hours row, chips, notes, selected time */
+  --color-sand-125: #f0eeeb; /* sidebar active item */
+  --color-stone-200: #e3e0db; /* sidebar borders */
+  --color-stone-250: #e6e3de; /* availability card and control borders */
+
+  --color-availability-border: var(--color-line-200); /* C5: #E2E0E6 */
+  --color-availability-fill: var(--color-cloud-100); /* C5: #F5F6F9 */
+
+  /* Sidebar (Bookings frame): #F5F6F9 surface, white pill / active item / account, #E2E0E6 borders */
+  --color-dashboard-sidebar-bg: var(--color-cloud-100);
+  --color-sidebar-border: var(--color-line-200);
+  --color-sidebar-panel-bg: var(--color-white);
+  --color-sidebar-active-bg: var(--color-white);
+}
+
+/* =======================================================================
+ * Availability — Copy hours popover (C26)
+ * ======================================================================= */
+:root {
+  --layout-copy-popover-width: 280px;
+  --offset-copy-popover: 45px; /* from the Copy link: C26 puts the popover top at y 336, 28px under the day row */
+  --shadow-copy-popover: 0px 8px 24px rgba(0, 0, 0, 0.16);
+  --size-checkbox-sm: 18px;
+}
+
+/* =======================================================================
+ * Availability — Add unavailable days modal (C27)
+ * ======================================================================= */
+:root {
+  --color-mist-200: #e2e0e6; /* days between the first and last picked day */
+  --color-amber-25: #fff4e5; /* booked-calls warning */
+  --color-amber-700: #b06810;
+
+  --color-scrim: rgba(24, 23, 29, 0.45);
+  --color-calendar-range-bg: var(--color-mist-200);
+  --color-warning-soft-bg: var(--color-amber-25);
+  --color-warning-soft-text: var(--color-amber-700);
+
+  --layout-modal-width: 560px;
+  --offset-modal-top: 60px;
+  --padding-modal: 28px;
+  --gap-modal: 18px;
+  --radius-modal: 18px;
+  --shadow-modal: 0px 8px 24px rgba(0, 0, 0, 0.2);
+  --type-modal-title-size: var(--font-size-xl); /* 20/26 SemiBold */
+  --type-modal-title-line: 26px;
+  --type-ui-13-relaxed-line: 19px; /* 13/19 warning body */
+
+  --size-calendar-weekday: 24px;
+  --size-calendar-day: 36px;
+  --padding-affected-calls: var(--space-14) var(--space-16);
+}
+
+/* =======================================================================
+ * Availability — Save · Saving… (C40)
+ * ======================================================================= */
+:root {
+  --color-button-saving-bg: var(--color-ink-900); /* still disabled, but dark — not the idle grey */
+}
+
+/* =======================================================================
+ * Availability — Save · Changes saved toast (C40b)
+ * ======================================================================= */
+:root {
+  --color-green-600: #2e9260;
+  --color-toast-success-bg: var(--color-green-600);
+  --padding-toast: var(--space-12) var(--space-16);
+  --gap-toast: var(--space-12);
+  --radius-toast: var(--radius-lg);
+  --shadow-toast: 0px 8px 24px rgba(0, 0, 0, 0.25);
+  --offset-toast-bottom: var(--space-32);
+  --z-toast: 4;
+  --duration-toast-enter: 200ms;
+  --duration-press: 120ms; /* button hover / press feedback */
+  --scale-press: 0.98;
+  --distance-toast-enter: var(--space-8);
+}
+
+/* =======================================================================
+ * Availability — Unsaved changes modal (C41)
+ * ======================================================================= */
+:root {
+  --layout-confirm-modal-width: 440px;
+  --padding-confirm-modal: var(--space-24);
+  --gap-confirm-modal: var(--space-14);
+  --type-confirm-title-size: 18px;
+  --type-confirm-title-line: 23px; /* 18/23 */
+  --type-ui-14-relaxed-line: 21px; /* 14/21 */
+  --opacity-disabled-action: 0.5;
+}
+
+/* =======================================================================
+ * Availability & pricing — tabs (C41/C42)
+ * ======================================================================= */
+:root {
+  --padding-tabs: var(--space-4);
+  --gap-tabs: var(--space-4);
+  --radius-tabs: var(--radius-lg); /* 12px */
+  --size-tab: 36px;
+  --padding-tab: 9px 18px;
+  --radius-tab: 9px;
+  --size-tab-icon: 15px;
+}
+
+/* =======================================================================
+ * Bookings — calls dashboard (C48)
+ * ======================================================================= */
+:root {
+  /* Palette */
+  --color-grey-100: #f5f5f5; /* stat inner box */
+  --color-grey-200: #ededed; /* stat card border, divider */
+  --color-grey-600: #757575; /* stat label */
+  --color-black: #000000; /* stat value */
+  --color-leaf-600: #339933; /* stat trend */
+  --color-plum-100: #e5deeb; /* stat icon tile */
+  --color-plum-700: #613584; /* stat icon */
+  --color-green-25: #eafaf0; /* "Starts in 8 min" chip */
+  --color-ink-875: #2e2d34; /* chips + avatar on the dark Next call card */
+
+  /* C1 / C23: same cool surfaces as Availability (#F5F6F9 fill, #E2E0E6 borders) */
+  --color-bookings-border: var(--color-availability-border);
+  --color-bookings-fill: var(--color-availability-fill);
+  --color-join-soft-bg: var(--color-green-25);
+  --color-join-soft-text: var(--color-green-600);
+
+  /* Layout */
+  --padding-calls-main: var(--space-32) var(--space-40) var(--space-48);
+  --gap-calls-main: var(--space-32);
+  --layout-calls-side: 340px;
+  --min-width-stat-card: 224px;
+
+  /* Stat card */
+  --padding-stat-card: var(--space-10) var(--space-10) var(--space-24);
+  --radius-stat-card: 7px;
+  --padding-stat-inner: 6px;
+  --gap-stat-inner: 5px;
+  --radius-stat-inner: var(--space-4);
+  --size-stat-icon-tile: 19px;
+  --size-stat-icon: 15px;
+  --size-stat-trend-icon: 17px;
+  --type-stat-label-size: 15px;
+  --type-stat-label-line: 21px;
+  --type-stat-value-size: 18px;
+  --type-stat-value-line: 20px;
+  --type-stat-trend-size: 16px;
+  --type-stat-trend-line: 22px;
+
+  /* Requests + upcoming */
+  --radius-calls-card: 14px;
+  --padding-calls-card: var(--space-20);
+  --padding-upcoming-row: var(--space-16) var(--space-20);
+  --size-call-avatar: 24px;
+  --size-next-avatar: 40px;
+  --size-date-tile: 54px; /* C1 / C50 */
+  --padding-date-tile: var(--space-8) var(--space-0);
+  --size-more-button: 34px;
+  --padding-call-button: var(--space-8) var(--space-14);
+  --padding-chip: var(--space-4) var(--space-10);
+  --padding-chip-lg: 6px var(--space-10);
+  --padding-count-badge: 2px 7px;
+  --type-section-label-size: 11px;
+  --type-section-label-line: 14px;
+  --letter-spacing-section-label: 0.6px;
+  --letter-spacing-date-tag: 0.5px;
+  --type-date-tag-size: 10px;
+  --type-date-tag-line: 13px;
+  --type-date-day-size: 18px;
+  --type-date-day-line: 23px;
+  --type-call-name-size: 15px;
+  --type-call-name-line: 20px;
+  --padding-ai-banner: var(--space-12) var(--space-16);
+}
+:root {
+  --gap-stat-text: 3px;
+  --size-call-meta-icon: 13px;
+  --size-chip-icon-sm: 11px;
+  --type-more-line: 21px;
+}
+
+/* C50 — a call that has started without the creator ("Live", "Join now") */
+:root {
+  --color-red-25: #ffebeb;
+  --color-red-450: #d94848;
+  --color-red-700: #be2828;
+  --color-live-bg: var(--color-red-25);
+  --color-live-text: var(--color-red-700);
+  --color-live-dot: var(--color-red-450);
+  --color-live-button-bg: var(--color-red-450);
+  --color-live-button-bg-hover: var(--color-red-700);
+  --size-live-dot: 6px;
+}
+
+/* C1 — Bookings landing: slot-conflict note on a request */
+:root {
+  --padding-slot-note: 4px 8px;
+  --radius-slot-note: 6px;
+}
+
+/* C23 — View details side panel (fan request) */
+:root {
+  --layout-side-panel-width: 500px;
+  --padding-side-panel: 28px;
+  --gap-side-panel: 20px;
+  --radius-side-panel: 16px 0 0 16px;
+  --shadow-side-panel: -8px 0 32px rgba(0, 0, 0, 0.16);
+  --color-side-panel-scrim: rgba(24, 23, 29, 0.22);
+  --duration-side-panel-enter: 220ms;
+  --size-panel-avatar: 52px;
+  --type-panel-avatar-size: 20px;
+  --type-panel-avatar-line: 26px;
+  --type-panel-name-size: 19px;
+  --type-panel-name-line: 25px;
+  --size-detail-tile: 32px;
+  --radius-detail-tile: 8px;
+  --size-detail-icon: 15px;
+  --type-detail-note-line: 17px;
+  --padding-panel-message: 14px 16px;
+  --radius-panel-message: 12px;
+  --color-danger-outline: var(--color-red-450);
+  --type-close-line: 21px;
+}
+
+/* C36 — Decline request modal */
+:root {
+  --layout-decline-modal-width: 560px;
+  --padding-decline-modal: 28px;
+  --gap-decline-modal: 18px;
+  --radius-decline-modal: 18px;
+  --padding-reason-chip: 7px 12px;
+  --padding-decline-textarea: 12px 14px 10px;
+  --border-width-field-focus: 1.5px;
+  --color-placeholder-soft: #a09fa8;
+  --size-decline-checkbox: 18px;
+  --radius-decline-checkbox: 5px;
+  --padding-decline-note: 10px 12px;
+  --type-panel-title-gap: 3px;
+}
+
+/* C32 — after decline: right-column stat cards, card message line, undo toast */
+:root {
+  --color-green-650: #1a9e58;
+  --color-toast-calls-bg: var(--color-green-650);
+  --padding-side-stat: 12px;
+  --padding-side-stat-wide: 20px;
+  --type-side-stat-value-size: 24px;
+  --type-side-stat-value-line: 31px;
+  --type-request-message-line: 19px;
+}
+
+/* C49 — upcoming call ⋯ menu */
+:root {
+  --layout-calls-menu-width: 200px;
+  --offset-calls-menu: 45px; /* C49: list bottom → menu top */
+  --padding-calls-menu-item: 9px 10px;
+  --color-calls-menu-danger-bg: var(--color-red-500);
+  --color-calls-menu-danger-hover: rgba(0, 0, 0, 0.12);
+  --z-calls-menu: 3;
+}
+
+/* C51 — upcoming-call reminder, top right on any dashboard page */
+:root {
+  --layout-call-reminder-width: 360px;
+  --offset-call-reminder: 24px;
+  --padding-call-reminder: 16px;
+  --radius-call-reminder: 16px;
+  --shadow-call-reminder: 0px 12px 32px rgba(0, 0, 0, 0.18);
+  --size-call-reminder-avatar: 40px;
+  --gap-call-reminder-text: 3px;
+  --type-call-reminder-eyebrow-size: 11px;
+  --type-call-reminder-eyebrow-line: 14px;
+  --letter-spacing-call-reminder-eyebrow: 0.4px;
+  --padding-call-reminder-button: 8px 14px;
+  --radius-call-reminder-button: 10px;
+  --z-call-reminder: 4;
+  --size-call-reminder-live-dot: 8px; /* C51b */
+}

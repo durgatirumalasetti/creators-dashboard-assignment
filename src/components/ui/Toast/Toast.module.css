@@ -1,0 +1,61 @@
+.region {
+  position: fixed;
+  right: 0;
+  bottom: var(--offset-toast-bottom);
+  left: 0;
+  z-index: var(--z-toast);
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-toast);
+  padding: var(--padding-toast);
+  border-radius: var(--radius-toast);
+  background: var(--color-toast-success-bg);
+  box-shadow: var(--shadow-toast);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-caption);
+  line-height: var(--type-ui-13-line);
+  color: var(--color-white);
+  pointer-events: auto;
+  animation: toast-enter var(--duration-toast-enter) ease-out;
+}
+
+.icon {
+  flex: none;
+  width: var(--size-icon-sm);
+  height: var(--size-icon-sm);
+}
+
+@keyframes toast-enter {
+  from {
+    opacity: 0;
+    transform: translateY(var(--distance-toast-enter));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast {
+    animation: none;
+  }
+}
+
+/* C32 — "Undo" */
+.action {
+  padding: 0;
+  font-weight: var(--font-weight-bold);
+  font-size: inherit;
+  line-height: inherit;
+  color: inherit;
+  text-decoration: underline;
+}
+
+.action:focus-visible {
+  outline: var(--border-width-default) solid var(--color-white);
+  outline-offset: var(--space-2);
+  border-radius: var(--space-2);
+}

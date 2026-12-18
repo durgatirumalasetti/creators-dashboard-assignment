@@ -1,0 +1,58 @@
+.list {
+  display: inline-flex;
+  align-self: flex-start;
+  gap: var(--gap-tabs);
+  padding: var(--padding-tabs);
+  border: var(--border-width-default) solid var(--color-availability-border);
+  border-radius: var(--radius-tabs);
+  background: var(--color-surface-card);
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  height: var(--size-tab);
+  padding: var(--padding-tab);
+  border-radius: var(--radius-tab);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-sm);
+  line-height: var(--type-dashboard-subtitle-line);
+  color: var(--color-text-secondary);
+}
+
+.tab:hover:not(.selected) {
+  color: var(--color-ink-950);
+}
+
+.selected {
+  background: var(--color-ink-950);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-white);
+}
+
+.icon {
+  display: inline-flex;
+}
+
+.icon > svg {
+  width: var(--size-tab-icon);
+  height: var(--size-tab-icon);
+}
+
+.label {
+  display: inline-grid;
+}
+
+.label::after {
+  content: attr(data-label);
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  font-weight: var(--font-weight-semibold);
+}
+
+.tab:focus-visible {
+  outline: var(--border-width-default) solid var(--color-border-focus);
+  outline-offset: var(--border-width-default);
+}

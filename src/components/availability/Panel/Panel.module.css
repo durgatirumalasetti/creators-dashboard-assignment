@@ -1,0 +1,61 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  border: var(--border-width-default) solid var(--color-availability-border);
+  border-radius: var(--radius-card-sm);
+  background: var(--color-surface-card);
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+}
+
+.title {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-ink-950);
+}
+
+.description {
+  color: var(--color-text-secondary);
+}
+
+/* Weekly hours */
+.lg {
+  gap: 18px;
+  padding: var(--space-24);
+}
+
+.lg .header {
+  gap: var(--space-4);
+}
+
+.lg .title {
+  font-size: var(--font-size-md);
+  line-height: var(--type-ui-16-line);
+}
+
+.lg .description {
+  font-size: var(--font-size-caption);
+  line-height: var(--type-ui-13-loose-line);
+}
+
+/* Side cards — title and description are separate 12px-gap rows in Figma */
+.sm {
+  gap: var(--space-12);
+  padding: var(--space-20);
+}
+
+.sm .header {
+  gap: var(--space-12);
+}
+
+.sm .title {
+  font-size: var(--type-ui-15-size);
+  line-height: var(--type-ui-15-line);
+}
+
+.sm .description {
+  font-size: var(--font-size-xs);
+  line-height: var(--type-ui-12-line);
+}

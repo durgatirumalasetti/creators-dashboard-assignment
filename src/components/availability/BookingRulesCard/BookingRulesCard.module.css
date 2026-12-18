@@ -1,0 +1,39 @@
+.card {
+  gap: var(--space-14);
+}
+
+.rule {
+  display: flex;
+  align-items: center;
+  gap: var(--space-10);
+}
+
+.label {
+  flex: 1;
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-caption);
+  line-height: var(--type-ui-13-line);
+  color: var(--color-text-primary);
+}
+
+.reset {
+  align-self: flex-start;
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-xs);
+  line-height: var(--type-ui-12-line);
+  color: var(--color-text-primary);
+}
+
+.reset:hover:not(:disabled) {
+  text-decoration: underline;
+}
+
+/* Already on the recommended values: keep the Figma look, just not clickable */
+.reset:disabled {
+  cursor: default;
+}
+
+.reset:focus-visible {
+  outline: var(--border-width-default) solid var(--color-border-focus);
+  outline-offset: var(--border-width-ring);
+}

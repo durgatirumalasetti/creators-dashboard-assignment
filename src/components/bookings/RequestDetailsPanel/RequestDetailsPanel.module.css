@@ -1,0 +1,279 @@
+/* Native modal <dialog>, pinned to the right edge at full height. */
+.panel {
+  width: var(--layout-side-panel-width);
+  max-width: 100vw;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0 0 0 auto; /* the global reset zeroes margins; push it to the right */
+  padding: var(--space-0);
+  border: none;
+  border-radius: var(--radius-side-panel);
+  background: var(--color-surface-card);
+  box-shadow: var(--shadow-side-panel);
+  color: var(--color-text-primary);
+  animation: slide-in var(--duration-side-panel-enter) ease-out;
+}
+
+.panel::backdrop {
+  background: var(--color-side-panel-scrim);
+}
+
+:global(html):has(.panel[open]) {
+  overflow: hidden;
+}
+
+@keyframes slide-in {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel {
+    animation: none;
+  }
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-side-panel);
+  min-height: 100%;
+  padding: var(--padding-side-panel);
+}
+
+/* ---------- Head ---------- */
+.head {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-14);
+}
+
+.avatar {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-panel-avatar);
+  height: var(--size-panel-avatar);
+  border-radius: var(--radius-full);
+  background: var(--color-bookings-fill);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--type-panel-avatar-size);
+  line-height: var(--type-panel-avatar-line);
+  color: var(--color-ink-900);
+}
+
+.who {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.name {
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--type-panel-name-size);
+  line-height: var(--type-panel-name-line);
+  color: var(--color-ink-950);
+}
+
+.handle {
+  font-size: var(--font-size-caption);
+  line-height: var(--type-ui-13-line);
+  color: var(--color-text-secondary);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-6);
+}
+
+.historyChip,
+.respondChip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+  padding: var(--padding-chip);
+  border-radius: var(--radius-full);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--type-section-label-size);
+  line-height: var(--type-section-label-line);
+}
+
+.historyChip {
+  background: var(--color-bookings-fill);
+  color: var(--color-ink-900);
+}
+
+.respondChip {
+  background: var(--color-warning-soft-bg);
+  color: var(--color-warning-soft-text);
+}
+
+.chipIcon {
+  width: var(--size-chip-icon-sm);
+  height: var(--size-chip-icon-sm);
+}
+
+.close {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-more-button);
+  height: var(--size-more-button);
+  margin: calc(-1 * var(--space-8)) calc(-1 * var(--space-8)) 0 0;
+  border-radius: var(--space-8);
+  color: var(--color-text-secondary);
+}
+
+.close:hover {
+  background: var(--color-bookings-fill);
+  color: var(--color-ink-950);
+}
+
+.closeIcon {
+  width: var(--size-icon-sm);
+  height: var(--size-icon-sm);
+}
+
+.divider {
+  height: var(--border-width-default);
+  margin: 0;
+  border: none;
+  background: var(--color-bookings-border);
+}
+
+/* ---------- Details ---------- */
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-14);
+}
+
+.row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-12);
+}
+
+.tile {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-detail-tile);
+  height: var(--size-detail-tile);
+  border-radius: var(--radius-detail-tile);
+  background: var(--color-bookings-fill);
+  color: var(--color-ink-900);
+}
+
+.tileIcon {
+  width: var(--size-detail-icon);
+  height: var(--size-detail-icon);
+}
+
+.text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.label {
+  font-size: var(--font-size-xs);
+  line-height: var(--type-caption-line);
+  color: var(--color-text-secondary);
+}
+
+.value {
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-sm);
+  line-height: var(--type-dashboard-subtitle-line);
+  color: var(--color-ink-950);
+}
+
+.note {
+  font-size: var(--font-size-xs);
+  line-height: var(--type-detail-note-line);
+  color: var(--color-text-muted-ui);
+}
+
+/* ---------- Message ---------- */
+.message {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  margin: 0;
+  padding: var(--padding-panel-message);
+  border-radius: var(--radius-panel-message);
+  background: var(--color-bookings-fill);
+}
+
+.messageLabel {
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-xs);
+  line-height: var(--type-caption-line);
+  color: var(--color-text-secondary);
+}
+
+.messageText {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  line-height: var(--type-ui-14-relaxed-line);
+  color: var(--color-ink-900);
+}
+
+/* ---------- Footer (sticks to the bottom; the panel scrolls above it) ---------- */
+.footer {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--space-10);
+  margin-top: auto;
+  padding-top: var(--space-16);
+  border-top: var(--border-width-default) solid var(--color-bookings-border);
+}
+
+.decline,
+.accept {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--padding-save);
+  border-radius: var(--radius-control);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-sm);
+  line-height: var(--type-dashboard-subtitle-line);
+}
+
+.decline {
+  border: var(--border-width-default) solid var(--color-danger-outline);
+  background: var(--color-surface-card);
+  color: var(--color-danger-outline);
+}
+
+.decline:hover {
+  background: var(--color-live-bg);
+}
+
+.accept {
+  background: var(--color-ink-950);
+  color: var(--color-white);
+}
+
+.accept:hover {
+  background: var(--color-ink-900);
+}
+
+.close:focus-visible,
+.decline:focus-visible,
+.accept:focus-visible {
+  outline: var(--border-width-default) solid var(--color-border-focus);
+  outline-offset: var(--border-width-default);
+}

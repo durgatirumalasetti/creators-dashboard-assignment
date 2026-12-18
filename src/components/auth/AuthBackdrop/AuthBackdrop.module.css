@@ -1,0 +1,28 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-backdrop);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--color-bg-page);
+  pointer-events: none;
+  user-select: none;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+}
+
+.light {
+  background: var(--color-overlay-light);
+  -webkit-backdrop-filter: blur(var(--blur-overlay-light));
+  backdrop-filter: blur(var(--blur-overlay-light));
+}
+
+.frosted {
+  background: var(--color-overlay-frosted);
+  -webkit-backdrop-filter: blur(var(--blur-overlay-frosted));
+  backdrop-filter: blur(var(--blur-overlay-frosted));
+}

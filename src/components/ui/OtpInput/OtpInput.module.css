@@ -1,0 +1,54 @@
+/* OTP Row — boxes spread edge to edge (justify-content: space-between) */
+.row {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: flex-start;
+  align-self: stretch;
+  gap: var(--space-8);
+}
+
+/* OTP Digit — 56×56, 1px border, radius 8; value is Inter 20/24 Medium, centered */
+.digit {
+  flex: none;
+  width: var(--size-otp-cell);
+  height: var(--size-otp-cell);
+  padding: var(--space-0);
+  border: var(--border-width-default) solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-input);
+  font-family: var(--type-code-family);
+  font-weight: var(--type-code-weight);
+  font-size: var(--type-code-size);
+  line-height: var(--type-code-line);
+  text-align: center;
+  color: var(--color-text-code);
+  caret-color: var(--color-text-code);
+  outline: none;
+}
+
+.digit:focus-visible {
+  border-color: var(--color-border-focus);
+}
+
+/* Error (Incorrect Code) — 1.5px red border, red digits */
+.invalid,
+.invalid:focus-visible {
+  border: var(--border-width-selected) solid var(--color-field-error);
+  color: var(--color-field-error);
+  caret-color: var(--color-field-error);
+}
+
+.digit:disabled {
+  background: var(--color-surface-disabled);
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}
+
+@media (max-width: 480px) {
+  .digit {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+  }
+}

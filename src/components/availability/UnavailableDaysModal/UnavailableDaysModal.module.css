@@ -1,0 +1,381 @@
+/* Native <dialog>: the browser keeps focus inside and Esc closes it. */
+.dialog {
+  /* C27 uses the warm palette: #E6E3DE borders, #F3F2F0 summary fill (the page behind keeps C5's cool greys). */
+  --color-availability-border: var(--color-stone-250);
+  --color-availability-fill: var(--color-sand-100);
+
+  width: var(--layout-modal-width);
+  max-width: calc(100vw - 2 * var(--space-24));
+  max-height: calc(100dvh - 2 * var(--offset-modal-top));
+  margin: var(--offset-modal-top) auto;
+  padding: var(--space-0);
+  border: none;
+  border-radius: var(--radius-modal);
+  background: var(--color-surface-card);
+  box-shadow: var(--shadow-modal);
+  color: var(--color-text-primary);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.dialog::backdrop {
+  background: var(--color-scrim);
+}
+
+/* Lock the page behind the modal */
+:global(html):has(.dialog[open]) {
+  overflow: hidden;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-modal);
+  padding: var(--padding-modal);
+  font-family: var(--font-family-ui);
+}
+
+/* ---------- Header ---------- */
+.header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-12);
+}
+
+.heading {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.title {
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--type-modal-title-size);
+  line-height: var(--type-modal-title-line);
+  color: var(--color-ink-950);
+}
+
+.body {
+  font-size: var(--font-size-caption);
+  line-height: var(--type-ui-13-line);
+  color: var(--color-text-secondary);
+}
+
+.close {
+  display: inline-flex;
+  flex: none;
+  padding: var(--space-2);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-secondary);
+}
+
+.close:hover {
+  color: var(--color-ink-950);
+}
+
+.closeIcon {
+  width: var(--size-icon-sm);
+  height: var(--size-icon-sm);
+}
+
+/* ---------- Calendar ---------- */
+.calendar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  padding: var(--space-16);
+  border: var(--border-width-default) solid var(--color-availability-border);
+  border-radius: var(--radius-lg);
+}
+
+.calendarHeader {
+  display: flex;
+  align-items: center;
+}
+
+.month {
+  flex: 1;
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-sm);
+  line-height: var(--type-dashboard-subtitle-line);
+  text-align: center;
+  color: var(--color-ink-950);
+}
+
+.monthNav {
+  display: inline-flex;
+  flex: none;
+  border-radius: var(--radius-sm);
+  color: var(--color-text-secondary);
+}
+
+.monthNav:hover:not(:disabled) {
+  color: var(--color-ink-950);
+}
+
+.monthNav:disabled {
+  color: var(--color-text-disabled-time);
+  cursor: not-allowed;
+}
+
+.monthNavIcon {
+  width: var(--size-icon-xs);
+  height: var(--size-icon-xs);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  /* 24px weekday row, then 36px weeks */
+  grid-template-rows: var(--size-calendar-weekday);
+  grid-auto-rows: var(--size-calendar-day);
+  row-gap: var(--space-6);
+}
+
+.weekday {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: var(--font-weight-medium);
+  font-size: var(--type-preview-sm-size);
+  line-height: var(--type-preview-sm-line);
+  color: var(--color-text-muted-ui);
+}
+
+.day {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--size-calendar-day);
+  font-size: var(--font-size-caption);
+  line-height: var(--type-ui-13-line);
+  color: var(--color-ink-950);
+}
+
+.day:hover:not([aria-disabled="true"]):not(.dayInRange) {
+  border-radius: var(--radius-md);
+  background: var(--color-availability-fill);
+}
+
+.day:focus-visible {
+  position: relative;
+  border-radius: var(--radius-md);
+  outline: var(--border-width-default) solid var(--color-border-focus);
+  outline-offset: calc(-1 * var(--border-width-ring));
+}
+
+.dayPast {
+  color: var(--color-text-disabled-time);
+  cursor: default;
+}
+
+/* Already covered by another time off */
+.dayOff {
+  color: var(--color-text-muted-ui);
+  cursor: default;
+}
+
+.dayInRange {
+  background: var(--color-calendar-range-bg);
+  font-weight: var(--font-weight-semibold);
+}
+
+.dayEdge {
+  background: var(--color-ink-950);
+  color: var(--color-white);
+}
+
+.dayEdge:focus-visible {
+  outline-color: var(--color-white);
+}
+
+.dayStart {
+  border-top-left-radius: var(--radius-md);
+  border-bottom-left-radius: var(--radius-md);
+}
+
+.dayEnd {
+  border-top-right-radius: var(--radius-md);
+  border-bottom-right-radius: var(--radius-md);
+}
+
+.hints {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  list-style: none;
+  font-size: var(--type-preview-sm-size);
+  line-height: var(--type-preview-sm-line);
+  color: var(--color-text-muted-ui);
+}
+
+/* ---------- Summary ---------- */
+.summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  padding: var(--space-10) var(--space-12);
+  border-radius: var(--radius-control);
+  background: var(--color-availability-fill);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-caption);
+  line-height: var(--type-ui-13-line);
+  color: var(--color-ink-950);
+}
+
+.summaryEmpty {
+  font-weight: var(--font-weight-regular);
+  color: var(--color-text-secondary);
+}
+
+.summaryIcon {
+  flex: none;
+  width: var(--size-icon-xs);
+  height: var(--size-icon-xs);
+  color: var(--color-text-primary);
+}
+
+/* ---------- Note ---------- */
+.note {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.noteLabel {
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-xs);
+  line-height: var(--type-ui-12-line);
+  color: var(--color-text-primary);
+}
+
+.noteInput {
+  width: 100%;
+  padding: var(--space-10) var(--space-12);
+  border: var(--border-width-default) solid var(--color-availability-border);
+  border-radius: var(--radius-control);
+  background: var(--color-surface-card);
+  font: inherit;
+  font-size: var(--font-size-sm);
+  line-height: var(--type-dashboard-subtitle-line);
+  color: var(--color-ink-950);
+}
+
+.noteInput::placeholder {
+  color: var(--color-text-muted-ui);
+}
+
+.noteInput:focus-visible {
+  border-color: var(--color-border-focus);
+  outline: none;
+}
+
+/* ---------- Booked calls on the picked days ---------- */
+.affected {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-10);
+  padding: var(--padding-affected-calls);
+  border-radius: var(--radius-lg);
+  background: var(--color-warning-soft-bg);
+}
+
+.affectedTitle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-caption);
+  line-height: var(--type-ui-13-line);
+  color: var(--color-warning-soft-text);
+}
+
+.affectedIcon {
+  flex: none;
+  width: var(--size-icon-xs);
+  height: var(--size-icon-xs);
+}
+
+.calls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-10);
+  list-style: none;
+}
+
+.call {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-8);
+}
+
+.callName {
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-caption);
+  line-height: var(--type-ui-13-line);
+  color: var(--color-ink-950);
+}
+
+.callDetail {
+  font-size: var(--font-size-xs);
+  line-height: var(--type-ui-12-line);
+  color: var(--color-text-secondary);
+}
+
+.affectedBody {
+  font-size: var(--font-size-caption);
+  line-height: var(--type-ui-13-relaxed-line);
+  color: var(--color-warning-soft-text);
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: var(--space-10);
+}
+
+.cancel,
+.confirm {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--padding-save);
+  border-radius: var(--radius-control);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-sm);
+  line-height: var(--type-dashboard-subtitle-line);
+  white-space: nowrap;
+}
+
+.cancel {
+  border: var(--border-width-default) solid var(--color-availability-border);
+  background: var(--color-surface-card);
+  color: var(--color-ink-950);
+}
+
+.cancel:hover {
+  border-color: var(--color-ink-950);
+}
+
+.confirm {
+  background: var(--color-ink-950);
+  color: var(--color-white);
+}
+
+.confirm:disabled {
+  background: var(--color-button-idle-bg);
+  color: var(--color-button-idle-text);
+  cursor: not-allowed;
+}
+
+.close:focus-visible,
+.monthNav:focus-visible,
+.cancel:focus-visible,
+.confirm:focus-visible {
+  outline: var(--border-width-default) solid var(--color-border-focus);
+  outline-offset: var(--border-width-default);
+}

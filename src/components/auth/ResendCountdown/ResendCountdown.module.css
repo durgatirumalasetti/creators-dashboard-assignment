@@ -1,0 +1,36 @@
+/* Resend Wrap — centered row, gap 4, Typography/Caption (Geist 12/16) */
+.wrap {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: flex-start;
+  align-self: stretch;
+  gap: var(--space-4);
+  font-family: var(--font-family-ui);
+  font-weight: var(--type-caption-weight);
+  font-size: var(--type-caption-size);
+  line-height: var(--type-caption-line);
+}
+
+.prompt {
+  color: var(--color-text-secondary);
+}
+
+.action {
+  font: inherit;
+  color: var(--color-text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+button.action:hover:not(:disabled) {
+  text-decoration: underline;
+}
+
+button.action:disabled {
+  cursor: progress;
+}
+
+button.action:focus-visible {
+  outline: var(--border-width-default) solid var(--color-border-focus);
+  outline-offset: var(--border-width-default);
+}

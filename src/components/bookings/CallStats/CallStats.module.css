@@ -1,0 +1,98 @@
+.stats {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-16) var(--space-24);
+}
+
+.card {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--space-20);
+  min-width: var(--min-width-stat-card);
+  padding: var(--padding-stat-card);
+  border: var(--border-width-default) solid var(--color-grey-200);
+  border-radius: var(--radius-stat-card);
+  background: var(--color-surface-card);
+}
+
+.inner {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--gap-stat-inner);
+  padding: var(--padding-stat-inner);
+  border-radius: var(--radius-stat-inner);
+  background: var(--color-grey-100);
+}
+
+.iconTile {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-stat-icon-tile);
+  height: var(--size-stat-icon-tile);
+  border-radius: var(--radius-stat-inner);
+  background: var(--color-plum-100);
+  color: var(--color-plum-700);
+}
+
+.icon {
+  width: var(--size-stat-icon);
+  height: var(--size-stat-icon);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-stat-text);
+  min-width: 0;
+}
+
+.label {
+  font-size: var(--type-stat-label-size);
+  line-height: var(--type-stat-label-line);
+  color: var(--color-grey-600);
+}
+
+.value {
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--type-stat-value-size);
+  line-height: var(--type-stat-value-line);
+  color: var(--color-black);
+}
+
+.trend {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--type-stat-trend-size);
+  line-height: var(--type-stat-trend-line);
+  color: var(--color-grey-600);
+}
+
+.trendIcon {
+  flex: none;
+  width: var(--size-stat-trend-icon);
+  height: var(--size-stat-trend-icon);
+  margin: var(--space-2);
+  color: var(--color-leaf-600);
+}
+
+.change {
+  color: var(--color-leaf-600);
+}
+
+.divider {
+  height: var(--border-width-default);
+  margin: 0;
+  border: none;
+  background: var(--color-grey-200);
+}

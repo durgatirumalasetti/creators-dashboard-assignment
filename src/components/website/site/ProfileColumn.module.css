@@ -1,0 +1,180 @@
+/* Frame 17 — padding 20 0, gap 25 */
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--site-section-gap);
+  padding: var(--space-20) var(--space-0);
+}
+
+/* Column 1 · Profile — #F1F0EC, radius 24 24 16 16 */
+.card {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--site-radius-card) var(--site-radius-card)
+    var(--site-radius-card-bottom) var(--site-radius-card-bottom);
+  background: var(--color-surface-chip);
+}
+
+/* Hero Image · Creator Upload — 400 tall, darkening toward the bottom */
+.hero {
+  height: var(--site-hero-height);
+  border-radius: var(--site-radius-card);
+  background:
+    var(--site-overlay-gradient),
+    var(--site-image-hero) center / cover no-repeat,
+    var(--color-stone-300);
+}
+
+/* Frame 4 — 340 wide, overlaps the hero by 53px */
+.info {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  align-self: center;
+  gap: var(--site-profile-info-gap);
+  width: var(--site-profile-info-width);
+  margin-top: calc(var(--site-profile-info-top) - var(--site-hero-height));
+}
+
+.identity {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+/* Frame 2 — 108 avatar, 3px accent ring */
+.avatar {
+  width: var(--site-avatar);
+  height: var(--site-avatar);
+  padding: var(--site-avatar-padding);
+  border: var(--site-avatar-ring) solid var(--site-accent);
+  border-radius: var(--radius-full);
+  background:
+    var(--site-image-avatar) center / cover no-repeat,
+    var(--pattern-checker) 0 0 / var(--pattern-checker-size);
+  background-color: var(--color-checker-light);
+}
+
+.nameRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.name {
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--site-text-3xl);
+  line-height: var(--site-line-3xl);
+}
+
+.verified {
+  width: var(--site-icon-lg);
+  height: var(--site-icon-lg);
+  color: var(--color-icon-primary);
+}
+
+.bio {
+  align-self: stretch;
+  font-size: var(--site-text-md);
+  line-height: var(--site-line-md);
+  text-align: center;
+  color: var(--color-text-secondary);
+}
+
+.seeMore {
+  font-weight: var(--font-weight-semibold);
+  color: var(--site-accent);
+}
+
+/* Frame 16 — two equal buttons, gap 10 */
+.actions {
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+  gap: var(--space-10);
+}
+
+.primaryAction,
+.secondaryAction {
+  display: inline-flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--site-text-lg);
+}
+
+.primaryAction {
+  height: var(--site-button-height);
+  border-radius: var(--radius-md);
+  background: var(--site-accent);
+  line-height: var(--site-line-button);
+  color: var(--color-white);
+}
+
+/* Btn · Connect (Secondary + Icon) */
+.secondaryAction {
+  gap: var(--site-gap-tight);
+  height: var(--site-connect-height);
+  border: var(--border-width-default) solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-card);
+  line-height: var(--site-line-lg);
+  color: var(--color-text-primary);
+}
+
+.secondaryAction > svg {
+  width: var(--site-icon-control);
+  height: var(--site-icon-control);
+}
+
+/* Frame 13 — Highlights */
+.highlights {
+  display: flex;
+  flex-direction: column;
+  gap: var(--site-highlights-gap);
+  padding: var(--space-12);
+  overflow: hidden;
+  border-radius: var(--site-radius-card-bottom);
+  background: var(--color-surface-chip);
+}
+
+.highlightsTitle {
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--site-text-xl);
+  line-height: var(--site-line-xl);
+}
+
+.highlightList {
+  display: flex;
+  gap: var(--space-8);
+  list-style: none;
+}
+
+.highlight {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-6);
+  width: var(--site-highlight-size);
+}
+
+.highlightThumb {
+  width: var(--site-highlight-size);
+  height: var(--site-highlight-size);
+  border-radius: var(--radius-lg);
+  background: var(--pattern-checker) 0 0 / var(--pattern-checker-size);
+  background-color: var(--color-checker-light);
+}
+
+.highlightLabel {
+  align-self: stretch;
+  font-weight: var(--font-weight-medium);
+  font-size: var(--site-text-2xs);
+  line-height: var(--site-line-2xs);
+  text-align: center;
+  color: var(--color-text-secondary);
+}

@@ -1,0 +1,100 @@
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  list-style: none;
+}
+
+.override {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  padding: var(--space-10) var(--space-12);
+  border-radius: var(--radius-control);
+  background: var(--color-availability-fill);
+}
+
+.date {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  min-width: 44px;
+}
+
+.month {
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--type-ui-xs-size);
+  line-height: var(--type-ui-xs-line);
+  color: var(--color-text-muted-ui);
+}
+
+.days {
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--type-ui-15-size);
+  line-height: var(--type-ui-15-line);
+  white-space: nowrap;
+  color: var(--color-ink-950);
+}
+
+.text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.label {
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-caption);
+  line-height: var(--type-ui-13-line);
+  color: var(--color-ink-950);
+}
+
+.detail {
+  font-size: var(--font-size-xs);
+  line-height: var(--type-ui-12-line);
+  color: var(--color-text-secondary);
+}
+
+.remove {
+  display: inline-flex;
+  flex: none;
+  padding: var(--space-4);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-muted-ui);
+}
+
+.remove:hover {
+  color: var(--color-text-primary);
+}
+
+.removeIcon {
+  width: var(--size-icon-2xs);
+  height: var(--size-icon-2xs);
+}
+
+.add {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-8) var(--space-14);
+  border: var(--border-width-default) solid var(--color-availability-border);
+  border-radius: var(--radius-control);
+  background: var(--color-surface-card);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-caption);
+  line-height: var(--type-ui-13-line);
+  color: var(--color-ink-950);
+}
+
+.add:hover {
+  border-color: var(--color-ink-950);
+}
+
+.remove:focus-visible,
+.add:focus-visible {
+  outline: var(--border-width-default) solid var(--color-border-focus);
+  outline-offset: var(--border-width-default);
+}

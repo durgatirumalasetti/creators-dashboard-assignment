@@ -1,0 +1,143 @@
+/* Native <dialog> shell — the visible card is .card */
+.dialog {
+  width: 100%;
+  max-width: var(--layout-dialog-width);
+  max-height: 100%;
+  margin: auto;
+  padding: var(--space-0);
+  border: none;
+  background: transparent;
+  overflow: visible;
+}
+
+/* Scrim — rgba(255,255,255,0.17) over the profile card */
+.dialog::backdrop {
+  background: var(--color-scrim-light);
+}
+
+/* Crop Photo Card — padding 32, gap 20, radius 20 */
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-20);
+  padding: var(--space-32);
+  border-radius: var(--radius-dialog);
+  background: var(--color-surface-card);
+  box-shadow: var(--shadow-dialog);
+}
+
+/* "Crop your photo" — Inter 22/27 Bold */
+.title {
+  font-family: var(--type-dialog-title-family);
+  font-weight: var(--type-dialog-title-weight);
+  font-size: var(--type-dialog-title-size);
+  line-height: var(--type-dialog-title-line);
+  text-align: center;
+  color: var(--color-text-primary);
+}
+
+/* Hint — Inter 13/16 */
+.hint {
+  align-self: stretch;
+  font-family: var(--type-footnote-family);
+  font-weight: var(--type-footnote-weight);
+  font-size: var(--type-footnote-size);
+  line-height: var(--type-footnote-line);
+  text-align: center;
+  color: var(--color-text-secondary);
+}
+
+/* Crop Preview — 376 square, radius 12 */
+.preview {
+  position: relative;
+  align-self: stretch;
+  max-width: var(--size-crop-preview);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-disabled);
+}
+
+/* Upload Failed — #F1F0EC well with a centred status */
+.previewFailed {
+  background: var(--color-surface-chip);
+}
+
+.status {
+  position: absolute;
+  inset: var(--space-0);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* Figma pins the disc at top 140 of the 376 well (not centred) */
+  padding-top: var(--crop-status-top);
+  gap: var(--space-14);
+  font-family: var(--type-body-sm-family);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--type-body-sm-size);
+  line-height: var(--type-body-sm-line);
+  text-align: center;
+  color: var(--color-text-primary);
+}
+
+/* 56px white disc, 28px Warning */
+.statusIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-crop-status-circle);
+  height: var(--size-crop-status-circle);
+  border-radius: var(--radius-full);
+  background: var(--color-surface-card);
+  color: var(--color-icon-primary);
+}
+
+.statusIcon > svg {
+  width: var(--size-crop-status-icon);
+  height: var(--size-crop-status-icon);
+}
+
+.canvas[hidden] {
+  display: none;
+}
+
+.canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+  outline: none;
+}
+
+.canvas:active {
+  cursor: grabbing;
+}
+
+.canvas:focus-visible + .ring {
+  border-color: var(--color-border-focus);
+}
+
+/* Crop Ring — 280px circle centred in the preview, everything outside dimmed */
+.ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(var(--crop-ring-ratio) * 100%);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border: var(--border-width-ring) solid var(--color-crop-ring);
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-crop-dim);
+  pointer-events: none;
+}
+
+/* Frame — Cancel (158) + Save Photo (206), gap 12 */
+.actions {
+  display: grid;
+  grid-template-columns: var(--crop-actions-columns);
+  align-items: center;
+  align-self: stretch;
+  gap: var(--space-12);
+}

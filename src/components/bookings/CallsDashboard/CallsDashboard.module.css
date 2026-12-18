@@ -1,0 +1,186 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-calls-main);
+  padding: var(--padding-calls-main);
+}
+
+/* ---------- Header ---------- */
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-12);
+}
+
+.heading {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-6);
+  min-width: 0;
+}
+
+.title {
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--type-availability-title-size);
+  line-height: var(--type-availability-title-line);
+  color: var(--color-ink-950);
+}
+
+.subtitle {
+  font-size: var(--font-size-sm);
+  line-height: var(--type-dashboard-subtitle-line);
+  color: var(--color-text-secondary);
+}
+
+.manage {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  padding: var(--padding-save);
+  border: var(--border-width-default) solid var(--color-bookings-border);
+  border-radius: var(--radius-control);
+  background: var(--color-surface-card);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-sm);
+  line-height: var(--type-dashboard-subtitle-line);
+  color: var(--color-ink-950);
+}
+
+.manage:hover {
+  border-color: var(--color-ink-950);
+}
+
+.manageIcon {
+  width: var(--size-icon-sm);
+  height: var(--size-icon-sm);
+}
+
+/* ---------- Body ---------- */
+.body {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-24);
+}
+
+.main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-24);
+  min-width: 0;
+}
+
+.side {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: var(--space-16);
+  width: var(--layout-calls-side);
+}
+
+.toolbar {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.pastLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-sm);
+  line-height: var(--type-dashboard-subtitle-line);
+  color: var(--color-ink-900);
+}
+
+.pastLink:hover {
+  text-decoration: underline;
+}
+
+.caret {
+  width: var(--size-icon-2xs);
+  height: var(--size-icon-2xs);
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+.sectionHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.sectionTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--type-section-label-size);
+  line-height: var(--type-section-label-line);
+  letter-spacing: var(--letter-spacing-section-label);
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.sectionTitle:focus {
+  outline: none;
+}
+
+.sectionTitle:focus-visible {
+  outline: var(--border-width-default) solid var(--color-border-focus);
+  outline-offset: var(--space-2);
+}
+
+.count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--padding-count-badge);
+  border-radius: var(--radius-full);
+  background: var(--color-bookings-fill);
+  letter-spacing: normal;
+  color: var(--color-ink-950);
+}
+
+.sectionNote {
+  margin-left: auto;
+  font-size: var(--font-size-xs);
+  line-height: var(--type-caption-line);
+  color: var(--color-text-muted-ui);
+}
+
+.manage:focus-visible,
+.pastLink:focus-visible {
+  outline: var(--border-width-default) solid var(--color-border-focus);
+  outline-offset: var(--space-2);
+}
+
+/* The side column drops under the lists on narrower screens. */
+@media (max-width: 1100px) {
+  .body {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .side {
+    width: auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .page {
+    padding: var(--space-24) var(--space-16) var(--space-40);
+  }
+}
+
+/* C32 — the decline toast is a brighter green than the availability one */
+.toast {
+  background: var(--color-toast-calls-bg);
+}

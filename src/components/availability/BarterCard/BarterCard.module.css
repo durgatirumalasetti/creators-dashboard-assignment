@@ -1,0 +1,27 @@
+.card {
+  gap: var(--space-10);
+}
+
+.status {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-8);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-caption);
+  line-height: var(--type-ui-13-line);
+  color: var(--color-ink-950);
+}
+
+.dot {
+  flex: none;
+  width: var(--size-status-dot);
+  height: var(--size-status-dot);
+  border-radius: var(--radius-full);
+  background: var(--color-ink-950);
+}
+
+.note {
+  font-size: var(--font-size-xs);
+  line-height: var(--type-ui-12-line);
+  color: var(--color-text-secondary);
+}

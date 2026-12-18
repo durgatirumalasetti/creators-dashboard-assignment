@@ -1,0 +1,74 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  max-width: var(--layout-auth-card-width);
+  background: var(--color-surface-card);
+  border: var(--border-width-default) solid var(--color-border-subtle);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-md);
+  font-family: var(--font-family-ui);
+  /* Full-bleed dividers (e.g. bottom divider on the phone card) follow the rounded corners */
+  overflow: hidden;
+}
+
+.compactCard {
+  max-width: var(--layout-auth-card-compact-width);
+  border-radius: var(--radius-card-compact);
+  box-shadow: var(--shadow-card-compact);
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+}
+
+/* Section A */
+.primary {
+  align-items: center;
+  gap: var(--space-24);
+  padding: var(--space-48) var(--space-48) var(--space-32);
+}
+
+/* Section B */
+.secondary {
+  align-items: flex-start;
+  gap: var(--space-12);
+  padding: var(--space-32) var(--space-48) var(--space-48);
+}
+
+/* Single-section card */
+.single {
+  align-items: flex-start;
+  gap: var(--space-24);
+  padding: var(--space-48);
+}
+
+/* Onboarding card */
+.compact {
+  align-items: center;
+  gap: var(--space-24);
+  padding: var(--space-48) var(--space-40);
+}
+
+@media (max-width: 480px) {
+  .compact {
+    padding: var(--space-auth-card-mobile);
+  }
+
+  .single {
+    padding: var(--space-auth-card-mobile);
+  }
+
+  .primary {
+    padding: var(--space-auth-card-mobile) var(--space-auth-card-mobile)
+      var(--space-24);
+  }
+
+  .secondary {
+    padding: var(--space-24) var(--space-auth-card-mobile)
+      var(--space-auth-card-mobile);
+  }
+}

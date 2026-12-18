@@ -1,0 +1,326 @@
+/* Native modal <dialog>, centred; sits above the side panel when opened from it. */
+.dialog {
+  width: var(--layout-decline-modal-width);
+  max-width: calc(100vw - 2 * var(--space-24));
+  max-height: calc(100dvh - 2 * var(--space-24));
+  margin: auto; /* the global reset zeroes the browser's centring */
+  padding: var(--space-0);
+  border: none;
+  border-radius: var(--radius-decline-modal);
+  background: var(--color-surface-card);
+  box-shadow: var(--shadow-modal);
+  color: var(--color-text-primary);
+}
+
+.dialog::backdrop {
+  background: var(--color-scrim);
+}
+
+:global(html):has(.dialog[open]) {
+  overflow: hidden;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-decline-modal);
+  padding: var(--padding-decline-modal);
+}
+
+/* ---------- Head ---------- */
+.head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+}
+
+.heading {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--type-panel-title-gap);
+  min-width: 0;
+}
+
+.title {
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--type-panel-name-size);
+  line-height: var(--type-panel-name-line);
+  color: var(--color-ink-950);
+}
+
+.summary {
+  font-size: var(--font-size-caption);
+  line-height: var(--type-ui-13-line);
+  color: var(--color-text-secondary);
+}
+
+.close {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-more-button);
+  height: var(--size-more-button);
+  margin-right: calc(-1 * var(--space-8));
+  border-radius: var(--space-8);
+  color: var(--color-text-secondary);
+}
+
+.close:hover {
+  background: var(--color-bookings-fill);
+  color: var(--color-ink-950);
+}
+
+.closeIcon {
+  width: var(--size-icon-sm);
+  height: var(--size-icon-sm);
+}
+
+/* ---------- Reason chips (radios) ---------- */
+.reasons {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.label {
+  padding: 0;
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-caption);
+  line-height: var(--type-ui-13-line);
+  color: var(--color-ink-900);
+}
+
+.reasons > .label {
+  margin-bottom: var(--space-8); /* legends ignore the fieldset's gap */
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--padding-reason-chip);
+  border: var(--border-width-default) solid var(--color-bookings-border);
+  border-radius: var(--radius-full);
+  background: var(--color-surface-card);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-caption);
+  line-height: var(--type-ui-13-line);
+  color: var(--color-ink-900);
+  cursor: pointer;
+}
+
+.chip:hover {
+  border-color: var(--color-ink-950);
+}
+
+.chip:has(.radio:checked) {
+  border-color: var(--color-ink-950);
+  background: var(--color-ink-950);
+  color: var(--color-white);
+}
+
+.chip:has(.radio:focus-visible) {
+  outline: var(--border-width-default) solid var(--color-border-focus);
+  outline-offset: var(--space-2);
+}
+
+.radio,
+.checkInput {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---------- Message ---------- */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.labelRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.optional {
+  font-size: var(--font-size-caption);
+  line-height: var(--type-ui-13-line);
+  color: var(--color-text-muted-ui);
+}
+
+.hint {
+  font-size: var(--font-size-xs);
+  line-height: var(--type-detail-note-line);
+  color: var(--color-text-secondary);
+}
+
+.box {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-10);
+  padding: var(--padding-decline-textarea);
+  border: var(--border-width-field-focus) solid var(--color-bookings-border);
+  border-radius: var(--radius-control);
+  background: var(--color-surface-card);
+}
+
+.box:focus-within {
+  border-color: var(--color-ink-950);
+}
+
+.textarea {
+  width: 100%;
+  padding: 0;
+  border: none;
+  outline: none;
+  resize: none;
+  background: transparent;
+  font: inherit;
+  font-size: var(--font-size-sm);
+  line-height: var(--type-ui-14-relaxed-line);
+  color: var(--color-ink-950);
+}
+
+.textarea::placeholder {
+  color: var(--color-placeholder-soft);
+}
+
+.counter {
+  align-self: flex-end;
+  font-size: var(--type-section-label-size);
+  line-height: var(--type-section-label-line);
+  color: var(--color-text-muted-ui);
+}
+
+/* ---------- Send booking link (checkbox) ---------- */
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-10);
+  cursor: pointer;
+}
+
+.checkBox {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-decline-checkbox);
+  height: var(--size-decline-checkbox);
+  border: var(--border-width-field-focus) solid var(--color-mist-300);
+  border-radius: var(--radius-decline-checkbox);
+  background: var(--color-surface-card);
+  color: transparent;
+}
+
+.check:has(.checkInput:checked) .checkBox {
+  border-color: var(--color-ink-950);
+  background: var(--color-ink-950);
+  color: var(--color-white);
+}
+
+.check:has(.checkInput:focus-visible) .checkBox {
+  outline: var(--border-width-default) solid var(--color-border-focus);
+  outline-offset: var(--space-2);
+}
+
+.checkIcon {
+  width: var(--size-icon-2xs);
+  height: var(--size-icon-2xs);
+}
+
+.checkText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.checkLabel {
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-sm);
+  line-height: var(--type-dashboard-subtitle-line);
+  color: var(--color-ink-950);
+}
+
+.checkHint {
+  font-size: var(--font-size-xs);
+  line-height: var(--type-caption-line);
+  color: var(--color-text-secondary);
+}
+
+/* ---------- Refund note ---------- */
+.note {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  padding: var(--padding-decline-note);
+  border-radius: var(--radius-control);
+  background: var(--color-bookings-fill);
+  font-size: var(--font-size-xs);
+  line-height: var(--type-detail-note-line);
+  color: var(--color-ink-900);
+}
+
+.noteIcon {
+  flex: none;
+  width: var(--size-icon-xs);
+  height: var(--size-icon-xs);
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-start;
+  gap: var(--space-10);
+}
+
+.cancel,
+.confirm {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--padding-save);
+  border-radius: var(--radius-control);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-sm);
+  line-height: var(--type-dashboard-subtitle-line);
+}
+
+.cancel {
+  border: var(--border-width-default) solid var(--color-bookings-border);
+  background: var(--color-surface-card);
+  color: var(--color-ink-950);
+}
+
+.cancel:hover {
+  border-color: var(--color-ink-950);
+}
+
+.confirm {
+  background: var(--color-live-button-bg);
+  color: var(--color-white);
+}
+
+.confirm:hover {
+  background: var(--color-live-button-bg-hover);
+}
+
+.close:focus-visible,
+.cancel:focus-visible,
+.confirm:focus-visible {
+  outline: var(--border-width-default) solid var(--color-border-focus);
+  outline-offset: var(--border-width-default);
+}

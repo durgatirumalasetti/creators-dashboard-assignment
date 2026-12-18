@@ -1,0 +1,194 @@
+/* Fixed top right over any dashboard page; dialogs still sit above it (top layer). */
+.region {
+  position: fixed;
+  top: var(--offset-call-reminder);
+  right: var(--offset-call-reminder);
+  z-index: var(--z-call-reminder);
+  max-width: calc(100vw - 2 * var(--offset-call-reminder));
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  width: var(--layout-call-reminder-width);
+  max-width: 100%;
+  padding: var(--padding-call-reminder);
+  border: var(--border-width-default) solid var(--color-line-200);
+  border-radius: var(--radius-call-reminder);
+  background: var(--color-surface-card);
+  box-shadow: var(--shadow-call-reminder);
+  font-family: var(--font-family-ui);
+  animation: reminder-enter var(--duration-toast-enter) ease-out;
+}
+
+@keyframes reminder-enter {
+  from {
+    opacity: 0;
+    transform: translateY(calc(-1 * var(--distance-toast-enter)));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    animation: none;
+  }
+}
+
+.head {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-12);
+}
+
+.avatar {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-call-reminder-avatar);
+  height: var(--size-call-reminder-avatar);
+  border-radius: var(--radius-full);
+  background: var(--color-cloud-100);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--type-ui-15-size);
+  line-height: var(--type-ui-15-line);
+  color: var(--color-ink-900);
+}
+
+.text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--gap-call-reminder-text);
+  min-width: 0;
+}
+
+.eyebrow {
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--type-call-reminder-eyebrow-size);
+  line-height: var(--type-call-reminder-eyebrow-line);
+  letter-spacing: var(--letter-spacing-call-reminder-eyebrow);
+  text-transform: uppercase;
+  color: var(--color-ink-700);
+}
+
+.title {
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--type-ui-15-size);
+  line-height: var(--type-ui-15-line);
+  color: var(--color-ink-950);
+}
+
+.meta {
+  font-size: var(--font-size-xs);
+  line-height: var(--type-ui-12-line);
+  color: var(--color-ink-700);
+}
+
+/* 12×17 glyph in Figma; the hit area grows into the padding so the layout doesn't move. */
+.close {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-more-button);
+  height: var(--size-more-button);
+  margin: calc(-1 * var(--space-8)) calc(-1 * var(--space-10)) 0 calc(-1 * var(--space-10));
+  border-radius: var(--space-8);
+  color: var(--color-ink-475);
+}
+
+.close:hover {
+  background: var(--color-cloud-100);
+  color: var(--color-ink-950);
+}
+
+.closeIcon {
+  width: var(--size-icon-xs);
+  height: var(--size-icon-xs);
+}
+
+.actions {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-8);
+}
+
+.snooze,
+.lobby {
+  display: inline-flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+  padding: var(--padding-call-reminder-button);
+  border-radius: var(--radius-call-reminder-button);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-caption);
+  line-height: var(--type-ui-13-line);
+  text-decoration: none;
+}
+
+.snooze {
+  border: var(--border-width-default) solid var(--color-line-200);
+  background: var(--color-surface-card);
+  color: var(--color-ink-950);
+}
+
+.snooze:hover {
+  background: var(--color-cloud-100);
+}
+
+.lobby {
+  background: var(--color-ink-950);
+  color: var(--color-white);
+}
+
+.lobby:hover {
+  background: var(--color-ink-900);
+}
+
+.close:focus-visible,
+.snooze:focus-visible,
+.lobby:focus-visible {
+  outline: var(--border-width-default) solid var(--color-border-focus);
+  outline-offset: var(--space-2);
+}
+
+.lobbyIcon {
+  width: var(--size-icon-xs);
+  height: var(--size-icon-xs);
+}
+
+@media (max-width: 480px) {
+  .actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+/* C51b — call has started */
+.eyebrow.live {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  color: var(--color-live-text);
+}
+
+.eyebrow.live::before {
+  content: "";
+  flex: none;
+  width: var(--size-call-reminder-live-dot);
+  height: var(--size-call-reminder-live-dot);
+  border-radius: var(--radius-full);
+  background: var(--color-live-dot);
+}
+
+.lobby.joinNow {
+  background: var(--color-live-button-bg);
+}
+
+.lobby.joinNow:hover {
+  background: var(--color-live-button-bg-hover);
+}

@@ -1,0 +1,189 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-14);
+  padding: var(--padding-calls-card);
+  border: var(--border-width-default) solid var(--color-bookings-border);
+  border-radius: var(--radius-calls-card);
+}
+
+/* C23 — its details panel is open: a 2px dark edge without moving the content */
+.selected {
+  border-color: var(--color-ink-950);
+  box-shadow: inset 0 0 0 var(--border-width-default) var(--color-ink-950);
+}
+
+.top {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-8);
+}
+
+.avatar {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-call-avatar);
+  height: var(--size-call-avatar);
+  border-radius: var(--radius-full);
+  background: var(--color-bookings-fill);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-caption);
+  line-height: var(--type-ui-13-line);
+  color: var(--color-ink-900);
+}
+
+.who {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.nameRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.name {
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--type-call-name-size);
+  line-height: var(--type-call-name-line);
+  color: var(--color-ink-950);
+}
+
+.kindChip,
+.respondChip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+  padding: var(--padding-chip);
+  border-radius: var(--radius-full);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--type-section-label-size);
+  line-height: var(--type-section-label-line);
+}
+
+.kindChip {
+  background: var(--color-surface-card);
+  color: var(--color-ink-900);
+}
+
+.kindIcon {
+  width: var(--size-icon-2xs);
+  height: var(--size-icon-2xs);
+}
+
+.handle {
+  font-size: var(--font-size-caption);
+  line-height: var(--type-ui-13-line);
+  color: var(--color-text-secondary);
+}
+
+.price {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-6);
+}
+
+.amount {
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--type-call-name-size);
+  line-height: var(--type-call-name-line);
+  color: var(--color-ink-950);
+}
+
+.respondChip {
+  background: var(--color-warning-soft-bg);
+  color: var(--color-warning-soft-text);
+}
+
+.respondIcon {
+  width: var(--size-chip-icon-sm);
+  height: var(--size-chip-icon-sm);
+}
+
+.when {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-caption);
+  line-height: var(--type-ui-13-line);
+  color: var(--color-ink-900);
+}
+
+.whenIcon {
+  width: var(--size-icon-xs);
+  height: var(--size-icon-xs);
+  color: var(--color-text-secondary);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-10);
+}
+
+.details {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-caption);
+  line-height: var(--type-ui-13-line);
+  color: var(--color-ink-900);
+}
+
+.details:hover {
+  text-decoration: underline;
+}
+
+.caret {
+  width: var(--size-icon-2xs);
+  height: var(--size-icon-2xs);
+}
+
+.decline {
+  margin-left: auto;
+}
+
+.details:focus-visible {
+  outline: var(--border-width-default) solid var(--color-border-focus);
+  outline-offset: var(--space-2);
+  border-radius: var(--space-4);
+}
+
+.meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-8);
+}
+
+/* C1 — another request wants the same time */
+.slotNote {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+  padding: var(--padding-slot-note);
+  border-radius: var(--radius-slot-note);
+  background: var(--color-bookings-fill);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--type-section-label-size);
+  line-height: var(--type-section-label-line);
+  color: var(--color-ink-900);
+}
+
+.slotIcon {
+  flex: none;
+  width: var(--size-chip-icon-sm);
+  height: var(--size-chip-icon-sm);
+}

@@ -1,0 +1,224 @@
+.list {
+  display: flex;
+  flex-direction: column;
+  border: var(--border-width-default) solid var(--color-bookings-border);
+  border-radius: var(--radius-calls-card);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-16);
+  padding: var(--padding-upcoming-row);
+}
+
+.row + .row {
+  border-top: var(--border-width-default) solid var(--color-bookings-border);
+}
+
+.date {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  width: var(--size-date-tile);
+  padding: var(--padding-date-tile);
+  border-radius: var(--radius-control);
+  background: var(--color-bookings-fill);
+}
+
+.dateTag {
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--type-date-tag-size);
+  line-height: var(--type-date-tag-line);
+  letter-spacing: var(--letter-spacing-date-tag);
+  text-transform: uppercase;
+  color: var(--color-text-muted-ui);
+}
+
+.dateDay {
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--type-date-day-size);
+  line-height: var(--type-date-day-line);
+  color: var(--color-ink-950);
+}
+
+.today {
+  background: var(--color-ink-950);
+}
+
+.today .dateTag {
+  color: var(--color-mist-300);
+}
+
+.today .dateDay {
+  color: var(--color-white);
+}
+
+.who {
+  display: flex;
+  flex: 1;
+  align-items: flex-start;
+  gap: var(--space-8);
+  min-width: 0;
+}
+
+.avatar {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-call-avatar);
+  height: var(--size-call-avatar);
+  border-radius: var(--radius-full);
+  background: var(--color-bookings-fill);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-caption);
+  line-height: var(--type-ui-13-line);
+  color: var(--color-ink-900);
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.name {
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-sm);
+  line-height: var(--type-dashboard-subtitle-line);
+  color: var(--color-ink-950);
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  font-size: var(--font-size-caption);
+  line-height: var(--type-ui-13-line);
+  color: var(--color-text-secondary);
+}
+
+.metaIcon {
+  flex: none;
+  width: var(--size-call-meta-icon);
+  height: var(--size-call-meta-icon);
+}
+
+.startsChip {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-6);
+  padding: var(--padding-chip-lg);
+  border-radius: var(--radius-full);
+  background: var(--color-join-soft-bg);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-xs);
+  line-height: var(--type-caption-line);
+  color: var(--color-join-soft-text);
+}
+
+.startsIcon {
+  width: var(--size-icon-2xs);
+  height: var(--size-icon-2xs);
+}
+
+.more {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-more-button);
+  height: var(--size-more-button);
+  border-radius: var(--space-8);
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-md);
+  line-height: var(--type-more-line);
+  color: var(--color-ink-900);
+}
+
+.more:hover {
+  background: var(--color-bookings-fill);
+}
+
+.more:focus-visible {
+  outline: var(--border-width-default) solid var(--color-border-focus);
+  outline-offset: var(--border-width-default);
+}
+
+/* C50 — the call has started and the creator isn't in it yet */
+.liveChip {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-6);
+  padding: var(--padding-chip-lg);
+  border-radius: var(--radius-full);
+  background: var(--color-live-bg);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-xs);
+  line-height: var(--type-caption-line);
+  color: var(--color-live-text);
+}
+
+.liveDot {
+  width: var(--size-live-dot);
+  height: var(--size-live-dot);
+  border-radius: var(--radius-full);
+  background: var(--color-live-dot);
+}
+
+/* C1 — a call later today, before its join window opens */
+.startsLater {
+  background: var(--color-surface-card);
+  color: var(--color-ink-900);
+}
+
+/* ---------- C49 — ⋯ menu ---------- */
+/* The list + the shared cancel-all menu below it */
+.wrap {
+  display: flex;
+  flex-direction: column;
+}
+
+.menu {
+  position: relative;
+  /* C49: centred under the Upcoming list, 45px below it. In the page flow (not absolute)
+     so it extends the page instead of hanging past it and unsticking the sidebar. */
+  margin: var(--offset-calls-menu) auto 0;
+  z-index: var(--z-calls-menu);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: var(--layout-calls-menu-width);
+  padding: var(--space-6);
+  border: var(--border-width-default) solid var(--color-bookings-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-calls-menu-danger-bg); /* C49: no shadow */
+}
+
+.menuItem {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--padding-calls-menu-item);
+  border-radius: var(--space-8);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-caption);
+  line-height: var(--type-ui-13-line);
+  color: var(--color-white);
+}
+
+.menuItem:hover {
+  background: var(--color-calls-menu-danger-hover);
+}
+
+.menuItem:focus-visible {
+  outline: var(--border-width-default) solid var(--color-white);
+  outline-offset: calc(-1 * var(--space-2));
+}

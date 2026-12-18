@@ -1,0 +1,9 @@
+/* Brand Mark — 72px circle, Figma "Checker.png" fill (4.5px cells, #EBEBEB / #FAFAFA) */
+.mark {
+  flex: none;
+  width: var(--size-brand-mark);
+  height: var(--size-brand-mark);
+  border-radius: var(--radius-full);
+  background: var(--color-checker-light) var(--pattern-checker) 0 0 /
+    var(--pattern-checker-size);
+}

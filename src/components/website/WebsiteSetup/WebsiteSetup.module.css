@@ -1,0 +1,91 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100dvh;
+  padding: var(--space-40) var(--space-48) var(--space-48);
+  background: var(--color-bg-page);
+  font-family: var(--font-family-base);
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  text-align: center;
+}
+
+.title {
+  font-weight: var(--font-weight-bold);
+  font-size: var(--type-page-title-size);
+  line-height: var(--type-page-title-line);
+  color: var(--color-text-primary);
+}
+
+.subtitle {
+  font-size: var(--type-page-subtitle-size);
+  line-height: var(--type-page-subtitle-line);
+  color: var(--color-text-secondary);
+}
+
+/* Browser preview (800) | panel column (512); actions sit under the preview */
+.layout {
+  display: grid;
+  grid-template-columns: var(--layout-website-preview-width) var(
+      --layout-website-panel-width
+    );
+  align-items: start;
+  column-gap: var(--layout-website-column-gap);
+  margin-top: var(--layout-website-header-gap);
+}
+
+.side {
+  display: flex;
+  align-self: stretch;
+  flex-direction: column;
+  gap: var(--layout-website-side-gap);
+  padding-top: var(--layout-website-panel-offset);
+}
+
+.panel {
+  flex: 1;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--layout-website-actions-gap);
+  width: var(--layout-website-panel-width);
+  max-width: 100%;
+  margin-top: var(--layout-website-actions-top);
+}
+
+.complete {
+  width: var(--layout-website-complete-width);
+  padding-inline: 0; /* label (236) is wider than 278 − 2×24; Figma centres it */
+}
+
+.skip {
+  flex: 1;
+}
+
+.error {
+  grid-column: 1;
+  margin-top: var(--space-12);
+  font-size: var(--type-footnote-size);
+  line-height: var(--type-footnote-line);
+  color: var(--color-text-error);
+}
+
+/* Narrower screens: stack preview above the controls */
+@media (max-width: 1400px) {
+  .layout {
+    grid-template-columns: minmax(0, var(--layout-website-preview-width));
+  }
+
+  .side {
+    grid-row: 2;
+    margin-top: var(--layout-website-header-gap);
+  }
+}

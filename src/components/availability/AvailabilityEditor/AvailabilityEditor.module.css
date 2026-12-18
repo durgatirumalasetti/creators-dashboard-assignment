@@ -1,0 +1,142 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+  padding: var(--padding-availability-main);
+}
+
+.back {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: var(--space-6);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-caption);
+  line-height: var(--type-ui-13-line);
+  color: var(--color-text-secondary);
+}
+
+.back:hover {
+  color: var(--color-text-primary);
+}
+
+.backIcon {
+  width: var(--size-icon-xs);
+  height: var(--size-icon-xs);
+}
+
+/* ---------- Header ---------- */
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-12);
+}
+
+.heading {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-6);
+  min-width: 0;
+}
+
+.title {
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--type-availability-title-size);
+  line-height: var(--type-availability-title-line);
+  color: var(--color-ink-950);
+}
+
+.subtitle {
+  font-size: var(--font-size-sm);
+  line-height: var(--type-dashboard-subtitle-line);
+  color: var(--color-text-secondary);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+}
+
+.save {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--size-save);
+  padding: var(--padding-save);
+  border-radius: var(--radius-control);
+  background: var(--color-ink-950);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-sm);
+  line-height: var(--type-dashboard-subtitle-line);
+  color: var(--color-white);
+}
+
+/* Nothing to save yet (Figma default state) */
+.save:disabled {
+  background: var(--color-button-idle-bg);
+  color: var(--color-button-idle-text);
+  cursor: not-allowed;
+}
+
+/* C40 — request in flight: locked against a second click, but not greyed out */
+.save.saving:disabled {
+  background: var(--color-button-saving-bg);
+  color: var(--color-white);
+  cursor: progress;
+}
+
+.back:focus-visible,
+.save:focus-visible {
+  outline: var(--border-width-default) solid var(--color-border-focus);
+  outline-offset: var(--border-width-ring);
+}
+
+.error {
+  font-size: var(--font-size-caption);
+  line-height: var(--type-ui-13-line);
+  color: var(--color-field-error);
+}
+
+/* ---------- Body: weekly hours + 360px side column ---------- */
+.body {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-24);
+}
+
+.main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-20);
+  min-width: 0;
+}
+
+.side {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: var(--space-16);
+  width: var(--layout-availability-side-width);
+}
+
+/* No smaller frames in Figma: stack the side cards under the weekly hours. */
+@media (max-width: 1180px) {
+  .body {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .side {
+    width: auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .page {
+    padding: var(--space-24) var(--space-16) 120px;
+  }
+}

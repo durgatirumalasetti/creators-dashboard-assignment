@@ -1,0 +1,14 @@
+/* Live region stays mounted so screen readers announce the notice; empty = no space taken */
+.notice {
+  align-self: stretch;
+  font-family: var(--type-helper-family);
+  font-weight: var(--type-helper-weight);
+  font-size: var(--type-helper-size);
+  line-height: var(--type-helper-line);
+  text-align: center;
+  color: var(--color-text-secondary);
+}
+
+.notice:empty {
+  display: none;
+}

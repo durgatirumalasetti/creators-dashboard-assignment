@@ -1,0 +1,248 @@
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-40);
+  padding: var(--padding-bookings-hero);
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  background: var(--color-ink-950);
+  font-family: var(--font-family-ui);
+}
+
+/* ---------- Copy ---------- */
+.copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--gap-bookings-hero-copy);
+  max-width: var(--layout-hero-copy-max-width);
+}
+
+.eyebrow {
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--type-hero-eyebrow-size);
+  line-height: var(--type-hero-eyebrow-line);
+  letter-spacing: var(--letter-spacing-hero-eyebrow);
+  text-transform: uppercase;
+  color: var(--color-mist-400);
+}
+
+.title {
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--type-hero-title-size);
+  line-height: var(--type-hero-title-line);
+  color: var(--color-white);
+}
+
+.titleLine {
+  display: block;
+}
+
+.body {
+  max-width: var(--layout-hero-body-max-width);
+  font-weight: var(--font-weight-regular);
+  font-size: var(--type-hero-body-size);
+  line-height: var(--type-hero-body-line);
+  color: var(--color-mist-300);
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+  height: var(--size-hero-cta);
+  padding: var(--padding-hero-cta);
+  border-radius: var(--radius-lg);
+  background: var(--color-white);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--type-hero-cta-size);
+  line-height: var(--type-hero-cta-line);
+  color: var(--color-ink-950);
+}
+
+.cta:focus-visible {
+  outline: var(--border-width-ring) solid var(--color-white);
+  outline-offset: var(--border-width-ring);
+}
+
+.ctaIcon {
+  width: var(--size-icon-sm);
+  height: var(--size-icon-sm);
+}
+
+.footnote {
+  font-size: var(--type-hero-footnote-size);
+  line-height: var(--type-hero-footnote-line);
+  color: var(--color-mist-500);
+}
+
+/* ---------- Visual (positions from the Figma frame) ---------- */
+.visual {
+  position: relative;
+  flex: none;
+  width: var(--layout-hero-visual-width);
+  height: var(--layout-hero-visual-height);
+}
+
+.ring {
+  position: absolute;
+  border-radius: var(--radius-full);
+  border: var(--border-width-ring-hero) solid;
+}
+
+.ringLg {
+  left: 20px;
+  top: -60px;
+  width: 420px;
+  height: 420px;
+  border-color: var(--color-white-a07);
+}
+
+.ringMd {
+  left: 80px;
+  top: 0;
+  width: 300px;
+  height: 300px;
+  border-color: var(--color-white-a09);
+}
+
+.ringSm {
+  left: 140px;
+  top: 60px;
+  width: 180px;
+  height: 180px;
+  border-color: var(--color-white-a12);
+}
+
+.card {
+  position: absolute;
+  left: 34.3px;
+  top: 70px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-10);
+  width: var(--layout-preview-card-width);
+  padding: var(--padding-preview-card);
+  border-radius: var(--radius-preview-card);
+  background: var(--color-white);
+  box-shadow: var(--shadow-preview-card);
+  transform: rotate(var(--rotate-preview-card));
+}
+
+.cardRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.cardAvatar {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-preview-avatar);
+  height: var(--size-preview-avatar);
+  border-radius: var(--radius-full);
+  background: var(--color-cloud-100);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--type-preview-avatar-size);
+  line-height: var(--type-preview-avatar-line);
+  color: var(--color-text-primary);
+}
+
+.cardText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.cardName,
+.cardPrice {
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--type-preview-md-size);
+  line-height: var(--type-preview-md-line);
+  color: var(--color-ink-950);
+}
+
+.cardMeta {
+  white-space: nowrap;
+  font-size: var(--type-preview-sm-size);
+  line-height: var(--type-preview-sm-line);
+  color: var(--color-text-secondary);
+}
+
+.cardActions {
+  display: flex;
+  gap: var(--space-6);
+}
+
+.decline,
+.accept {
+  display: inline-flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-8) var(--space-14);
+  border: var(--border-width-default) solid transparent;
+  border-radius: var(--radius-preview-button);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--type-preview-md-size);
+  line-height: var(--type-preview-md-line);
+}
+
+.decline {
+  border-color: var(--color-border-subtle);
+  background: var(--color-white);
+  color: var(--color-ink-950);
+}
+
+.accept {
+  background: var(--color-ink-950);
+  color: var(--color-white);
+}
+
+.tag {
+  position: absolute;
+  left: 150px;
+  top: 210px;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+  padding: var(--space-6) var(--space-10);
+  border-radius: var(--radius-full);
+  background: var(--color-white);
+  box-shadow: var(--shadow-preview-tag);
+  white-space: nowrap;
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--type-preview-sm-size);
+  line-height: var(--type-preview-sm-line);
+  color: var(--color-ink-950);
+}
+
+.tagIcon {
+  width: var(--size-icon-2xs);
+  height: var(--size-icon-2xs);
+}
+
+/* No smaller frames in Figma: drop the illustration when space runs out. */
+@media (max-width: 1024px) {
+  .visual {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero {
+    padding: var(--space-32) var(--space-24);
+  }
+
+  .title {
+    font-size: var(--font-size-display-mobile);
+    line-height: var(--line-height-display-mobile);
+  }
+}

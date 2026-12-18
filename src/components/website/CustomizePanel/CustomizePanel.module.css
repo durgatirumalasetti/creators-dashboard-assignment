@@ -1,0 +1,158 @@
+/* "Make it yours" card */
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+  padding: var(--padding-panel);
+  border: var(--border-width-default) solid var(--color-border-subtle);
+  border-radius: var(--radius-card-compact);
+  background: var(--color-surface-card);
+  box-shadow: var(--shadow-card-compact);
+  font-family: var(--font-family-base);
+}
+
+.title {
+  font-weight: var(--font-weight-bold);
+  font-size: var(--type-panel-title-size);
+  line-height: var(--type-panel-title-line);
+  color: var(--color-text-primary);
+}
+
+.subtitle {
+  font-size: var(--type-footnote-size);
+  line-height: var(--type-footnote-line);
+  color: var(--color-text-secondary);
+}
+
+.groupLabel {
+  font-weight: var(--type-field-label-weight);
+  font-size: var(--type-field-label-size);
+  line-height: var(--type-field-label-line);
+  color: var(--color-text-secondary);
+}
+
+/* Native radios stay in the a11y tree but are visually hidden */
+.input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- Colour swatches ---------- */
+.swatches {
+  display: flex;
+  gap: var(--space-16);
+}
+
+.swatch {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-6);
+  cursor: pointer;
+}
+
+.ring {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-swatch);
+  height: var(--size-swatch);
+  border: var(--border-width-ring) solid transparent;
+  border-radius: var(--radius-full);
+}
+
+.input:checked + .ring {
+  border-color: var(--color-swatch-selected);
+}
+
+.input:focus-visible + .ring {
+  outline: var(--border-width-ring) solid var(--color-border-focus);
+  outline-offset: var(--border-width-ring);
+}
+
+.swatchDot {
+  width: var(--size-swatch-dot);
+  height: var(--size-swatch-dot);
+  border-radius: var(--radius-full);
+}
+
+.swatchPurple {
+  background: var(--color-swatch-purple);
+}
+.swatchCharcoal {
+  background: var(--color-swatch-charcoal);
+}
+.swatchOrange {
+  background: var(--color-swatch-orange);
+}
+.swatchRed {
+  background: var(--color-swatch-red);
+}
+
+.swatchLabel {
+  font-size: var(--type-swatch-label-size);
+  line-height: var(--type-swatch-label-line);
+  color: var(--color-text-helper);
+}
+
+/* ---------- Font options ---------- */
+.fonts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-10);
+}
+
+.fontOption {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  padding: var(--padding-font-option);
+  border: var(--border-width-default) solid var(--color-border-subtle);
+  border-radius: var(--radius-panel-option);
+  background: var(--color-paper-100);
+  cursor: pointer;
+}
+
+/* Selected: 1.5px border (Figma grows the row to 46px too) */
+.fontOption:has(.input:checked) {
+  border: var(--border-width-selected) solid var(--color-swatch-selected);
+}
+
+.fontOption:has(.input:focus-visible) {
+  outline: var(--border-width-ring) solid var(--color-border-focus);
+  outline-offset: var(--border-width-ring);
+}
+
+.sample {
+  font-weight: var(--font-weight-regular);
+  font-size: var(--type-font-sample-size);
+  line-height: var(--type-font-sample-line);
+  color: var(--color-text-primary);
+}
+
+.sampleGeist {
+  font-family: var(--font-family-ui);
+  line-height: var(--type-font-sample-line-tall);
+}
+.sampleFigtree {
+  font-family: var(--font-family-figtree);
+}
+.sampleDmSans {
+  font-family: var(--font-family-dm-sans);
+  line-height: var(--type-font-sample-line-tall);
+}
+.sampleUrbanist {
+  font-family: var(--font-family-urbanist);
+}
+
+.fontName {
+  font-size: var(--type-footnote-size);
+  line-height: var(--type-footnote-line);
+  color: var(--color-text-primary);
+}

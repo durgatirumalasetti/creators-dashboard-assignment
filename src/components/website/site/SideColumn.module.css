@@ -1,0 +1,200 @@
+/* Column 3 — padding-top 20, sections 25 apart */
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--site-section-gap);
+  padding-top: var(--space-20);
+}
+
+.carousel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+/* Announcement banner — accent → plum gradient with a soft orb */
+.banner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-self: stretch;
+  height: var(--site-banner-height);
+  padding: var(--space-20);
+  overflow: hidden;
+  border-radius: var(--site-radius-card);
+  background: linear-gradient(
+    135deg,
+    var(--site-accent) 0%,
+    var(--color-plum-950) 71.43%
+  );
+  color: var(--color-white);
+}
+
+.banner::before {
+  content: "";
+  position: absolute;
+  top: var(--space-0);
+  left: var(--space-0);
+  translate: var(--site-banner-orb-offset);
+  width: var(--site-banner-orb);
+  height: var(--site-banner-orb);
+  border-radius: var(--radius-full);
+  background: var(--color-white-a08);
+}
+
+.eyebrow,
+.bannerBody {
+  position: relative;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: var(--space-6);
+  padding: var(--site-eyebrow-padding);
+  border-radius: var(--radius-md);
+  background: var(--color-white-a16);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--site-text-xs);
+  line-height: var(--site-line-xs);
+}
+
+.liveDot {
+  width: var(--site-dot);
+  height: var(--site-dot);
+  border-radius: var(--radius-full);
+  background: var(--color-coral-400);
+}
+
+.bannerBody {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-8);
+}
+
+.bannerTitle {
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--site-text-2xl);
+  line-height: var(--site-line-2xl);
+}
+
+.bannerDate {
+  font-size: var(--site-text-sm);
+  line-height: var(--site-line-sm);
+  color: var(--color-white-a75);
+}
+
+.reminder {
+  padding: var(--space-8) var(--space-16);
+  border-radius: var(--site-radius-control);
+  background: var(--color-white);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--site-text-sm);
+  line-height: var(--site-line-sm);
+  color: var(--color-text-primary);
+}
+
+/* Carousel dots */
+.dots {
+  display: flex;
+  gap: var(--space-6);
+}
+
+.dot {
+  width: var(--site-dot);
+  height: var(--site-dot);
+  border-radius: var(--radius-full);
+  background: var(--color-line-200);
+}
+
+.dotActive {
+  width: var(--site-dot-active);
+  background: var(--color-ink-900);
+}
+
+/* Subscriptions */
+.plans {
+  display: flex;
+  flex-direction: column;
+  gap: var(--site-plans-gap);
+}
+
+.plansHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.plansTitle {
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--site-text-xl);
+  line-height: var(--site-line-xl);
+}
+
+.viewAll {
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--site-text-sm);
+  line-height: var(--site-line-sm);
+  color: var(--color-text-emphasis);
+}
+
+.plan {
+  display: flex;
+  flex-direction: column;
+  gap: var(--site-plan-gap);
+  padding: var(--space-20);
+  border: var(--border-width-default) solid var(--color-border-subtle);
+  border-radius: var(--site-radius-media);
+  background: var(--color-paper-100);
+}
+
+.planHeading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--site-gap-tight);
+}
+
+.planName {
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--site-text-lg);
+  line-height: var(--site-line-lg);
+}
+
+.price {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--site-text-3xl);
+  line-height: var(--site-line-3xl);
+}
+
+.perMonth {
+  font-weight: var(--font-weight-regular);
+  font-size: var(--site-text-sm);
+  line-height: var(--site-line-sm);
+  color: var(--color-text-helper);
+}
+
+.planDescription {
+  font-size: var(--site-text-sm);
+  line-height: var(--site-line-sm);
+  color: var(--color-text-secondary);
+}
+
+.subscribe {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--site-button-height);
+  border-radius: var(--radius-sm);
+  background: var(--site-accent);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--site-text-lg);
+  line-height: var(--site-line-button);
+  color: var(--color-white);
+}

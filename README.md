@@ -1,36 +1,59 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Creators.app — Login & Booking flows
 
-## Getting Started
+Frontend assignment: the login and booking flows from the Figma design, built with
+Next.js 16 (App Router, Cache Components), React 19 and CSS Modules.
 
-First, run the development server:
+## Try it
+
+| Flow | How |
+| --- | --- |
+| Email sign-in (existing account) | `aanya@example.com` / `Password@123` |
+| Email sign-up | Any new email, then a strong password |
+| Phone sign-in | Any 10-digit number, code **123456** (no SMS provider; see `DEMO_OTP_CODE`) |
+| Username taken | Try the username `creator` during profile setup |
+
+After signing in: complete your profile, pick a website style, then open **Bookings**:
+
+1. **Set up bookings**: set hours and prices, then save (copy hours, days off and the unsaved-changes guard are all there).
+2. The **calls dashboard** opens: requests, upcoming calls, the next call card, the live-call notification, View details panel, Decline modal with refund toast and Undo, and Cancel all upcoming calls (⋯).
+
+The calls dashboard runs on a fixed demo clock (Mon 5 Oct, 3:52 PM) so the call
+reminders always show. Add `?at=HH:MM` to preview another time, e.g.
+`/dashboard/bookings?at=16:02` for the "call has started" state.
+
+## Run locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev     # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+In development the phone code is printed in the terminal (or set `DEMO_OTP_CODE`).
+Data is kept in `.data/db.json` (git-ignored); delete the folder to reset.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Environment variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+See `.env.example`.
 
-## Learn More
+| Name | Required | Purpose |
+| --- | --- | --- |
+| `SESSION_SECRET` | In production | Signs the session and availability cookies. Any long random string. |
+| `DEMO_OTP_CODE` | For the phone demo | Fixed one-time code, since no SMS provider is connected. |
 
-To learn more about Next.js, take a look at the following resources:
+## Deploy (Vercel)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Import the repository in Vercel (framework: Next.js, default settings), add the
+two environment variables above, and deploy.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Sign-in and saved availability live in signed, httpOnly cookies, so they work across
+serverless instances. Other demo data (accounts created by sign-up, profiles) is
+kept in the instance's temp folder and resets when Vercel recycles it; a real
+deployment would swap `src/server/db.ts` for a database.
 
-## Deploy on Vercel
+## Structure
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `src/app`: routes (`(auth)`, `onboarding`, `dashboard`, `api`)
+- `src/components`: UI by feature, each with a CSS Module
+- `src/content`: all user-facing copy
+- `src/styles/tokens.css`: design tokens taken from the Figma file
+- `src/server`: auth, sessions and storage (server-only)

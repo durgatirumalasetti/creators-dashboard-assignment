@@ -1,0 +1,7 @@
+.divider {
+  flex: none;
+  align-self: stretch;
+  height: var(--border-width-default);
+  border: none;
+  background: var(--color-divider);
+}

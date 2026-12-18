@@ -1,0 +1,56 @@
+.row {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+  padding: var(--padding-add-hours);
+  border-radius: var(--radius-control);
+  background: var(--color-availability-fill);
+}
+
+.separator {
+  font-size: var(--font-size-caption);
+  line-height: var(--type-ui-13-line);
+  color: var(--color-text-secondary);
+}
+
+.confirm,
+.cancel {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-add-hours-action);
+  height: var(--size-add-hours-action);
+  border-radius: var(--radius-md);
+}
+
+.confirm {
+  background: var(--color-ink-950);
+  color: var(--color-white);
+}
+
+.cancel {
+  border: var(--border-width-default) solid var(--color-availability-border);
+  background: var(--color-surface-card);
+  color: var(--color-text-secondary);
+}
+
+.cancel:hover {
+  border-color: var(--color-ink-950);
+}
+
+.confirmIcon {
+  width: var(--size-icon-xs);
+  height: var(--size-icon-xs);
+}
+
+.cancelIcon {
+  width: var(--size-icon-select);
+  height: var(--size-icon-select);
+}
+
+.confirm:focus-visible,
+.cancel:focus-visible {
+  outline: var(--border-width-default) solid var(--color-border-focus);
+  outline-offset: var(--border-width-default);
+}

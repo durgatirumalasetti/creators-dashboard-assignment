@@ -1,0 +1,45 @@
+.group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  align-self: stretch;
+  gap: var(--space-4);
+}
+
+.title,
+.subtitle {
+  align-self: stretch;
+}
+
+.title {
+  color: var(--color-text-primary);
+}
+
+.subtitle {
+  font-weight: var(--type-body-weight);
+  font-size: var(--type-body-size);
+  line-height: var(--type-body-line);
+  color: var(--color-text-secondary);
+}
+
+/* ---------- welcome: centered, Subheading Large ---------- */
+.welcome {
+  text-align: center;
+}
+
+.welcome .title {
+  font-weight: var(--type-subheading-lg-weight);
+  font-size: var(--type-subheading-lg-size);
+  line-height: var(--type-subheading-lg-line);
+}
+
+/* ---------- step: left-aligned, Subheading ---------- */
+.step {
+  text-align: left;
+}
+
+.step .title {
+  font-weight: var(--type-subheading-weight);
+  font-size: var(--type-subheading-size);
+  line-height: var(--type-subheading-line);
+}

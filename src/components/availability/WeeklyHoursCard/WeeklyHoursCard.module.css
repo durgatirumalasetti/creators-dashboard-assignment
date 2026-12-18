@@ -1,0 +1,204 @@
+.days {
+  display: flex;
+  flex-direction: column;
+  list-style: none;
+}
+
+.day {
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+  padding: var(--space-12) var(--space-0);
+}
+
+.day + .day {
+  border-top: var(--border-width-default) solid var(--color-availability-border);
+}
+
+/* ---------- Checkbox (native input, Figma look) ---------- */
+.checkbox {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  width: var(--size-checkbox);
+  height: var(--size-checkbox);
+}
+
+.checkboxInput {
+  appearance: none;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border: var(--border-width-checkbox) solid var(--color-time-block-border);
+  border-radius: var(--radius-checkbox);
+  background: var(--color-surface-card);
+  cursor: pointer;
+}
+
+.checkboxInput:checked {
+  border-color: var(--color-ink-950);
+  background: var(--color-ink-950);
+}
+
+.checkboxInput:focus-visible {
+  outline: var(--border-width-default) solid var(--color-border-focus);
+  outline-offset: var(--border-width-ring);
+}
+
+.checkIcon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--size-checkbox-icon);
+  height: var(--size-checkbox-icon);
+  color: var(--color-white);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.checkboxInput:checked + .checkIcon {
+  visibility: visible;
+}
+
+/* ---------- Day name ---------- */
+.dayName {
+  flex: none;
+  width: var(--layout-day-name-width);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-sm);
+  line-height: var(--type-dashboard-subtitle-line);
+  color: var(--color-ink-950);
+  cursor: pointer;
+}
+
+.dayOff .dayName {
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-muted-ui);
+}
+
+/* ---------- Time blocks ---------- */
+.blocks {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+  min-width: 0;
+}
+
+.block {
+  height: var(--size-time-block);
+  padding: var(--padding-time-block);
+  border: var(--border-width-default) solid var(--color-time-block-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-card);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-caption);
+  line-height: var(--type-ui-13-line);
+  white-space: nowrap;
+  color: var(--color-ink-950);
+}
+
+.add {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-add-block);
+  height: var(--size-add-block);
+  border: var(--border-width-default) solid var(--color-availability-border);
+  border-radius: var(--radius-md);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-md);
+  line-height: var(--type-ui-16-line);
+  color: var(--color-text-primary);
+}
+
+.block:hover,
+.add:hover {
+  border-color: var(--color-ink-950);
+}
+
+.unavailable {
+  font-size: var(--font-size-caption);
+  line-height: var(--type-ui-13-line);
+  color: var(--color-text-muted-ui);
+}
+
+.copy {
+  flex: none;
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-xs);
+  line-height: var(--type-ui-12-line);
+  color: var(--color-text-muted-ui);
+}
+
+.copyAnchor {
+  position: relative;
+  flex: none;
+}
+
+.copy:hover:not(:disabled) {
+  color: var(--color-text-primary);
+}
+
+/* Its popover is open */
+.copyActive {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-ink-950);
+}
+
+/* A day off has no hours to copy */
+.copy:disabled {
+  cursor: not-allowed;
+}
+
+.block:focus-visible,
+.add:focus-visible,
+.copy:focus-visible {
+  outline: var(--border-width-default) solid var(--color-border-focus);
+  outline-offset: var(--border-width-default);
+}
+
+/* ---------- Approval note ---------- */
+.note {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-10);
+  padding: var(--space-12) var(--space-14);
+  border-radius: var(--radius-control);
+  background: var(--color-availability-fill);
+  font-size: var(--font-size-xs);
+  line-height: var(--type-ui-note-line);
+  color: var(--color-text-primary);
+}
+
+.noteIcon {
+  flex: none;
+  width: var(--size-icon-xs);
+  height: var(--size-icon-xs);
+  margin-top: var(--space-2);
+  color: var(--color-icon-primary);
+}
+
+@media (max-width: 480px) {
+  .day {
+    flex-wrap: wrap;
+    gap: var(--space-12);
+  }
+
+  .blocks {
+    flex-basis: 100%;
+    order: 3;
+  }
+}
+
+/* The whole day is booked up — nothing left to add */
+.add:disabled {
+  color: var(--color-text-disabled-time);
+  cursor: not-allowed;
+}
+
+.add:disabled:hover {
+  border-color: var(--color-availability-border);
+}

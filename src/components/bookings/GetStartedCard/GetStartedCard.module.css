@@ -1,0 +1,153 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  border: var(--border-width-default) solid var(--color-border-subtle);
+  border-radius: var(--radius-dialog);
+  font-family: var(--font-family-ui);
+}
+
+/* ---------- Head ---------- */
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-10);
+  padding: var(--padding-get-started-head);
+  border-bottom: var(--border-width-default) solid var(--color-border-subtle);
+}
+
+.heading {
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-xs);
+  line-height: 16px;
+  letter-spacing: var(--letter-spacing-get-started);
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.progress {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-10);
+}
+
+.bars {
+  display: flex;
+  gap: var(--space-4);
+}
+
+.bar {
+  width: var(--size-progress-bar-width);
+  height: var(--size-progress-bar-height);
+  border-radius: var(--radius-progress-bar);
+  background: var(--color-border-subtle);
+}
+
+.barDone {
+  background: var(--color-ink-950);
+}
+
+.progressLabel {
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-xs);
+  line-height: 16px;
+  color: var(--color-text-secondary);
+}
+
+/* ---------- Steps ---------- */
+.steps {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  list-style: none;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-10);
+  padding: var(--padding-get-started-step);
+}
+
+.step + .step {
+  border-left: var(--border-width-default) solid var(--color-border-subtle);
+}
+
+.number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-step-number);
+  height: var(--size-step-number);
+  border-radius: var(--radius-md);
+  background: var(--color-cloud-100);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--type-preview-md-size);
+  line-height: var(--type-preview-md-line);
+  color: var(--color-text-primary);
+}
+
+.titleRow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.title {
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--type-step-title-size);
+  line-height: var(--type-step-title-line);
+  color: var(--color-ink-950);
+}
+
+.chip {
+  padding: var(--padding-step-chip);
+  border-radius: var(--radius-full);
+  background: var(--color-cloud-100);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--type-preview-sm-size);
+  line-height: var(--type-preview-sm-line);
+  color: var(--color-text-primary);
+}
+
+.body {
+  font-size: var(--type-step-body-size);
+  line-height: var(--type-step-body-line);
+  color: var(--color-text-secondary);
+}
+
+.action {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  margin-top: var(--space-4); /* Figma "Spacer" */
+  padding: var(--padding-step-button);
+  border-radius: var(--radius-preview-button);
+  background: var(--color-ink-950);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--type-preview-md-size);
+  line-height: var(--type-preview-md-line);
+  color: var(--color-white);
+}
+
+.action:focus-visible {
+  outline: var(--border-width-default) solid var(--color-border-focus);
+  outline-offset: var(--border-width-ring);
+}
+
+.actionIcon {
+  width: var(--size-icon-xs);
+  height: var(--size-icon-xs);
+}
+
+@media (max-width: 768px) {
+  .steps {
+    grid-template-columns: 1fr;
+  }
+
+  .step + .step {
+    border-left: none;
+    border-top: var(--border-width-default) solid var(--color-border-subtle);
+  }
+}

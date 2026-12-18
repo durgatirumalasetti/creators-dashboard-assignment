@@ -1,0 +1,14 @@
+.screen {
+  position: relative;
+  min-height: 100vh;
+}
+
+.dialogArea {
+  position: relative;
+  z-index: var(--z-dialog);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: var(--space-24) var(--space-16);
+}
