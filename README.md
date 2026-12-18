@@ -33,7 +33,7 @@ Data is kept in `.data/db.json` (git-ignored); delete the folder to reset.
 
 ## Environment variables
 
-See `.env.example`.
+Set these in Vercel (Project → Settings → Environment Variables) or in `.env.local` locally.
 
 | Name | Required | Purpose |
 | --- | --- | --- |
